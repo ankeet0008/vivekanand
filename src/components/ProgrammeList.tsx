@@ -173,14 +173,14 @@ export const ProgrammeList: React.FC<ProgrammeListProps> = ({ items }) => {
                 <div className="prog-stagger flex flex-wrap items-center gap-gutter-sm pt-1">
                   {item.to ? (
                     <Button to={item.to} variant="primary">
-                      More Details
+                      See details
                     </Button>
                   ) : (
                     <Button
                       variant="primary"
                       onClick={() => setOpenIndex(isOpen ? null : idx)}
                     >
-                      {isOpen ? 'Hide Details' : 'More Details'}
+                      {isOpen ? 'Hide details' : 'See details'}
                     </Button>
                   )}
                 </div>

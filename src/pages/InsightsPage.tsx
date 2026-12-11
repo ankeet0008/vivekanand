@@ -1,13 +1,13 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Flip } from '../lib/gsap';
-import { INSIGHT_ARTICLES } from '../data/schoolData';
+import { IMAGES, INSIGHT_ARTICLES } from '../data/schoolData';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
-import { TwoToneHeading } from '../components/TwoToneHeading';
+import { InnerHero } from '../components/InnerHero';
 import { RevealImage } from '../components/RevealImage';
 import { Button } from '../components/Button';
 
-const INSIGHT_CATEGORIES = ['All', 'Science Fair', 'Cultural', 'Wellbeing', 'Safety'] as const;
+const INSIGHT_CATEGORIES = ['All', 'Science', 'School day', 'Seasons', 'Safety'] as const;
 
 export const InsightsPage: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<(typeof INSIGHT_CATEGORIES)[number]>('All');
@@ -52,16 +52,16 @@ export const InsightsPage: React.FC = () => {
 
   return (
     <main className="min-h-screen">
-      <section className="pt-section-md lg:pt-section-lg pb-gutter-xl border-b border-divider">
-        <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop flex flex-col md:flex-row md:items-end justify-between gap-gutter-xl">
-          <TwoToneHeading
-            sectionLabel="News & Events"
-            line1="Insights"
-            line2="& Campus Stories"
-            as="h1"
-            size="display-lg"
-          />
+      <InnerHero
+        sectionLabel="Insights"
+        headlineLines={['Notes from', 'school life.']}
+        imageSrc={IMAGES.featuredAnnualDay}
+        imageAlt="Students taking part in a school gathering."
+        subtitle="A small moment can tell you a lot: a question that keeps going, a room settling into work or friends helping one another."
+      />
 
+      <section className="py-gutter-md border-b border-divider">
+        <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop flex justify-end">
           {/* Expanding Search Field on Focus */}
           <div
             className={`transition-all duration-300 ease-out w-full ${
@@ -85,7 +85,7 @@ export const InsightsPage: React.FC = () => {
                 onFocus={() => setSearchFocused(true)}
                 onBlur={() => setSearchFocused(false)}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search campus stories..."
+                placeholder="Find a school story"
                 className="w-full border border-divider rounded-sm pl-10 pr-4 py-3 font-body text-body-md focus:border-navy focus:outline-none transition-colors"
               />
             </div>
@@ -113,7 +113,7 @@ export const InsightsPage: React.FC = () => {
               <p className="font-body text-body-lg text-body-grey">{featured.excerpt}</p>
               <div>
                 <Button to={`/insights/${featured.slug}`} variant="primary">
-                  Read More
+                  Read story
                 </Button>
               </div>
             </div>
@@ -196,7 +196,7 @@ export const InsightsPage: React.FC = () => {
                       >
                         arrow_forward
                       </span>
-                      <span className="group-hover/link:underline">Read More</span>
+                      <span className="group-hover/link:underline">Read story</span>
                     </Link>
                   </div>
                 </article>

@@ -2,89 +2,81 @@ import React from 'react';
 import { IMAGES } from '../data/schoolData';
 import { InnerHero } from '../components/InnerHero';
 import { TwoToneHeading } from '../components/TwoToneHeading';
-import { StatsGrid } from '../components/StatsGrid';
 import { Button } from '../components/Button';
 
 const SAFETY_PILLARS = [
   {
     num: '01',
-    title: 'Safe Campus & CCTV',
-    desc: 'Gated perimeter, visitor logbook at the front desk, and CCTV coverage across corridors, gates, and play areas.',
+    title: 'Arrivals and visitors',
+    desc: 'On a first visit, ask where families should check in and whom they should meet.',
   },
   {
     num: '02',
-    title: 'Fire & Evacuation Drills',
-    desc: 'Term-wise calm assembly and fire-safety drills so even our youngest learners know their muster points.',
+    title: 'Weather and travel',
+    desc: 'During heavy rain or a cyclone alert, check current school updates before setting out.',
   },
   {
     num: '03',
-    title: 'First-Aid Training',
-    desc: 'Stocked medical room, staff trained in basic paediatric first aid, and rapid parent notification protocols.',
+    title: 'First aid and support',
+    desc: 'Ask the school office who families should speak with when a child needs help.',
   },
   {
     num: '04',
-    title: 'Safe Transport',
-    desc: 'Verified school vans with female attendants, speed governors, and strict drop-off verification.',
+    title: 'Getting to school',
+    desc: 'If transport is needed, ask about current routes, supervision and arrival arrangements.',
   },
   {
     num: '05',
-    title: 'Child Protection Policy',
-    desc: 'Zero-tolerance anti-bullying and child-safeguarding code signed by every teacher and staff member.',
+    title: 'A trusted adult',
+    desc: 'Children should know which trusted adult to approach when something feels wrong.',
   },
   {
     num: '06',
-    title: 'Monsoon & Cyclone Preparedness',
-    desc: 'OSDMA-aligned weather alerts, reinforced drainage, emergency lighting, and early-closure SMS alerts for coastal Balasore storms.',
+    title: 'Clear communication',
+    desc: 'Ask which channel the school uses for urgent notices and changes to the school day.',
   },
-];
-
-const SAFETY_STATS = [
-  { value: 4, label: 'Safety & Evacuation Drills per Year' },
-  { value: 100, suffix: '%', label: 'Staff Trained in Child Safeguarding' },
-  { value: 16, label: 'Verified Campus & Van Checkpoints' },
 ];
 
 export const SafetyPreparednessPage: React.FC = () => {
   return (
     <main className="min-h-screen">
+      <InnerHero
+        sectionLabel="Safety"
+        headlineLines={['Know the plan.', 'Ask for help.']}
+        imageSrc={IMAGES.safetyEvacuationDrill}
+        imageAlt="Students gathered in the school courtyard."
+      />
+
       <section className="pt-section-md lg:pt-section-lg pb-gutter-md">
-        <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-12 gap-gutter-xl items-end">
-          <div className="col-span-12 lg:col-span-8">
+        <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+          <div className="lg:col-span-8">
             <TwoToneHeading
-              sectionLabel="Safety & Preparedness"
-              line1="Preparedness protects"
-              line2="every child in coastal Odisha."
-              as="h1"
+              sectionLabel="Safety"
+              line1="A clear plan"
+              line2="helps everyone."
+              as="h2"
               size="display-lg"
             />
           </div>
-          <div className="col-span-12 lg:col-span-4 pb-2">
+          <div className="lg:col-span-4 pb-2">
             <p className="font-body text-body-lg text-body-grey">
-              Located in coastal Balasore district, our campus pairs daily child-protection safeguards with seasonal
-              monsoon and cyclone readiness.
+              Clear information helps families plan a visit, a journey and a safe start to the school day.
             </p>
           </div>
         </div>
       </section>
 
-      <InnerHero
-        sectionLabel="Campus Safeguards · 04 / 05"
-        headlineLines={['Calm preparedness', 'turns risk into assurance.']}
-        imageSrc={IMAGES.safetyEvacuationDrill}
-        imageAlt="Students practicing a calm safety drill in the courtyard"
-      />
-
       {/* Numbered Steps Layout */}
       <section className="border-t border-b border-divider py-section-md lg:py-section-lg">
-        <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-12 gap-gutter-xl">
-          <div className="col-span-12 lg:col-span-4">
+        <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <div className="lg:col-span-4">
             <TwoToneHeading
-              sectionLabel="Protocols"
-              line1="Six Pillars of"
-              line2="Campus Safety"
+              sectionLabel="Family checklist"
+              line1="Good questions"
+              line2="before you go."
             />
           </div>
-          <div className="col-span-12 lg:col-span-8 flex flex-col divide-y divide-divider border-t border-b border-divider">
+          <div className="lg:col-span-8 flex flex-col divide-y divide-divider border-t border-b border-divider">
             {SAFETY_PILLARS.map((pillar) => (
               <div key={pillar.num} className="py-gutter-lg grid grid-cols-12 gap-gutter-md items-start">
                 <span className="col-span-2 font-mono text-mono-sm text-navy">{pillar.num}</span>
@@ -98,17 +90,11 @@ export const SafetyPreparednessPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="py-section-md lg:py-section-lg bg-light-surface-container-low border-b border-divider">
-        <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop">
-          <StatsGrid stats={SAFETY_STATS} columnsClassName="grid-cols-1 md:grid-cols-3" />
-        </div>
-      </section>
-
       <section className="py-section-md lg:py-section-lg">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop flex flex-wrap items-center justify-between gap-6">
-          <TwoToneHeading line1="Read our Child" line2="Safety Charter." />
-          <Button to="/resources" variant="primary">
-            Download Policy
+          <TwoToneHeading line1="Need a current" line2="school detail?" />
+          <Button to="/contact" variant="primary">
+            Visit the contact page
           </Button>
         </div>
       </section>

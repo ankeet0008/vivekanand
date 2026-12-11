@@ -12,32 +12,32 @@ export const OurStoryPage: React.FC = () => {
     <main className="min-h-screen">
       {/* 1. Inner Hero */}
       <InnerHero
-        sectionLabel="About Us · Kuruda, Bahanaga"
+        sectionLabel="Our story"
         headlineLines={[
-          'Rooted in a deep belief',
-          'in every child’s potential.',
+          'A school in Kuruda.',
+          'A place to begin.',
         ]}
         imageSrc={IMAGES.heritageMorningAssembly}
         imageAlt="Students gathered at Vivekananda ShikyaKendra"
-        subtitle="Founded in 2012 in Kuruda, Bahanaga, Balasore, we serve families seeking a principled, joyful, and affordable primary school grounded in Indian values."
+        subtitle="In Kuruda, Bahanaga, Balasore, a school day begins with familiar sounds: the assembly bell, a book opening and the first question."
       />
 
       {/* 2. The Heart Of Our Mission */}
       <section className="border-b border-divider py-section-md lg:py-section-lg">
-        <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-12 gap-gutter-xl">
-          <div className="col-span-12 lg:col-span-4">
+        <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <div className="lg:col-span-4">
             <span className="font-label text-label-sm uppercase text-light-on-surface">
-              The Heart Of Our Mission
+              What matters here
             </span>
           </div>
-          <div className="col-span-12 lg:col-span-8 flex flex-col gap-gutter-lg">
+          <div className="lg:col-span-8 flex flex-col gap-gutter-lg">
             <ScrollFillText
-              text="We exist to give every child in Bahanaga block a fearless start—combining strong foundational academics with the character-building vision of Swami Vivekananda."
-              className="font-display text-headline-lg text-balance"
+              text="The bell rings. Children settle at their desks. A lesson starts with the first question."
+              className="quote"
             />
             <div>
               <Button to="/leadership" variant="primary">
-                Meet Our Team
+                Meet the teachers
               </Button>
             </div>
           </div>
@@ -51,15 +51,13 @@ export const OurStoryPage: React.FC = () => {
             <div>
               <span className="font-label text-label-sm uppercase text-navy">Our Vision</span>
               <p className="font-body text-body-lg text-body-grey mt-2">
-                A community where every primary school child learns without fear, speaks with honesty, and grows in
-                service to society.
+                Every child should have room to read, think, practise and build confidence one step at a time.
               </p>
             </div>
             <div className="border-t border-divider pt-gutter-lg">
               <span className="font-label text-label-sm uppercase text-navy">Our Mission</span>
               <p className="font-body text-body-lg text-body-grey mt-2">
-                To deliver attentive, bilingual foundational education alongside mid-day nutrition, health care, and
-                cultural pride.
+                Make learning clear, give children time to try, and treat each question with care.
               </p>
             </div>
           </div>
@@ -77,37 +75,23 @@ export const OurStoryPage: React.FC = () => {
       {/* 4. ValuesSection (Pinned Scrub Timeline on Desktop, Accordion on Mobile) */}
       <ValuesSection />
 
-      {/* 5. Our Journey Timeline */}
+      {/* 5. What a child should carry forward */}
       <section className="py-section-md lg:py-section-lg border-b border-divider">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
           <div className="lg:col-span-4">
-            <TwoToneHeading sectionLabel="Milestones" line1="Our" line2="Journey" />
+            <TwoToneHeading sectionLabel="The work ahead" line1="Learn something." line2="Carry it forward." />
           </div>
-          <div className="lg:col-span-8 flex flex-col divide-y divide-divider border-t border-b border-divider">
-            <div className="py-gutter-lg grid grid-cols-12 gap-4">
-              <span className="col-span-3 font-mono text-mono-sm text-navy">2012</span>
-              <p className="col-span-9 font-body text-body-lg text-body-grey">
-                Founding of Vivekananda ShikyaKendra in Kuruda with 34 founding students across Balvatika and Class 1.
-              </p>
-            </div>
-            <div className="py-gutter-lg grid grid-cols-12 gap-4">
-              <span className="col-span-3 font-mono text-mono-sm text-navy">2016</span>
-              <p className="col-span-9 font-body text-body-lg text-body-grey">
-                Expansion to full primary wing (Balvatika to Class 5) and dedicated bilingual school library.
-              </p>
-            </div>
-            <div className="py-gutter-lg grid grid-cols-12 gap-4">
-              <span className="col-span-3 font-mono text-mono-sm text-navy">2021</span>
-              <p className="col-span-9 font-body text-body-lg text-body-grey">
-                Launch of mid-day nutrition kitchen, student computer lab, and coastal safety preparedness programme.
-              </p>
-            </div>
-            <div className="py-gutter-lg grid grid-cols-12 gap-4">
-              <span className="col-span-3 font-mono text-mono-sm text-navy">2026</span>
-              <p className="col-span-9 font-body text-body-lg text-body-grey">
-                Serving over 240 primary students across Bahanaga block with NEP-aligned play-way and science education.
-              </p>
-            </div>
+          <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+            {[
+              ['A question', 'Leave with a new thing to wonder about.'],
+              ['A skill', 'Read a little more clearly, count with more confidence, or explain an idea.'],
+              ['A place', 'Know that local words, stories and seasons belong in learning.'],
+            ].map(([title, copy]) => (
+              <article key={title} className="border-t border-divider pt-gutter-md">
+                <h3 className="font-title text-title-lg text-light-on-surface">{title}</h3>
+                <p className="font-body text-body-md text-body-grey mt-gutter-sm">{copy}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>

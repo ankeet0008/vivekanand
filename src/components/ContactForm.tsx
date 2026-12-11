@@ -4,11 +4,10 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { Button } from './Button';
 
 const SUBJECT_OPTIONS = [
-  'Admissions 2026 Enquiry',
-  'Campus Visit Request',
-  'Scholarship & Seva Support',
-  'Parent-Teacher Meeting',
-  'General Campus Query',
+  'Admission question',
+  'School visit',
+  'Class information',
+  'Other question',
 ];
 
 export const ContactForm: React.FC = () => {
@@ -27,7 +26,7 @@ export const ContactForm: React.FC = () => {
   const [subjectOpen, setSubjectOpen] = useState(false);
   const [focusedField, setFocusedField] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [submitState, setSubmitState] = useState<'idle' | 'submitting' | 'sent' | 'done'>('idle');
+  const [submitState, setSubmitState] = useState<'idle' | 'preparing' | 'prepared' | 'done'>('idle');
 
   const prefersReducedMotion = usePrefersReducedMotion();
 
@@ -49,26 +48,6 @@ export const ContactForm: React.FC = () => {
     { scope: scopeRef, dependencies: [subjectOpen, prefersReducedMotion] }
   );
 
-  const shakeField = (fieldName: string) => {
-    if (prefersReducedMotion || !scopeRef.current) return;
-    const el = scopeRef.current.querySelector(`[data-field="${fieldName}"]`);
-    if (!el) return;
-    gsap.fromTo(
-      el,
-      { x: 0 },
-      {
-        keyframes: [
-          { x: -6, duration: 0.06 },
-          { x: 6, duration: 0.06 },
-          { x: -5, duration: 0.06 },
-          { x: 5, duration: 0.06 },
-          { x: 0, duration: 0.06 },
-        ],
-        ease: 'power2.out',
-      }
-    );
-  };
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (submitState !== 'idle') return;
@@ -87,15 +66,20 @@ export const ContactForm: React.FC = () => {
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
-      Object.keys(nextErrors).forEach((key) => shakeField(key));
+      const firstInvalidField = Object.keys(nextErrors)[0];
+      scopeRef.current
+        ?.querySelector<HTMLElement>(
+          `[data-field="${firstInvalidField}"] input, [data-field="${firstInvalidField}"] textarea, [data-field="${firstInvalidField}"] button`
+        )
+        ?.focus();
       return;
     }
 
     setErrors({});
-    setSubmitState('submitting');
+    setSubmitState('preparing');
 
     window.setTimeout(() => {
-      setSubmitState('sent');
+      setSubmitState('prepared');
       window.setTimeout(() => {
         if (prefersReducedMotion || !formWrapRef.current) {
           setSubmitState('done');
@@ -141,7 +125,7 @@ export const ContactForm: React.FC = () => {
         htmlFor={id}
         className={`pointer-events-none absolute left-4 transition-all duration-200 ${
           elevated
-            ? 'top-2 text-[11px] font-label uppercase tracking-wider'
+            ? 'top-2 eyebrow'
             : 'top-4 text-body-md font-body'
         } ${isError ? 'text-light-error' : elevated ? 'text-navy' : 'text-headline-muted'}`}
       >
@@ -156,21 +140,17 @@ export const ContactForm: React.FC = () => {
         ref={thankYouRef}
         className="border border-divider bg-light-surface-container-low rounded-sm p-gutter-xl flex flex-col items-start gap-gutter-md"
       >
-        <span className="w-12 h-12 rounded-sm bg-lime text-on-lime inline-flex items-center justify-center">
-          <span className="material-symbols-outlined text-2xl" aria-hidden="true">
-            check
-          </span>
+        <span className="w-12 h-12 rounded-sm bg-navy text-on-navy inline-flex items-center justify-center">
+          <span aria-hidden="true">✓</span>
         </span>
         <h3 className="font-headline text-headline-lg text-light-on-surface">
-          Message Received — Thank You
+          Your message is ready.
         </h3>
         <p className="font-body text-body-lg text-body-grey max-w-lg">
-          Our campus office in Kuruda has received your enquiry regarding{' '}
-          <strong className="text-light-on-surface">{subject}</strong> and will respond within one
-          school working day.
+          This preview does not send messages yet. Please contact the school office directly.
         </p>
         <Button variant="secondary" onClick={handleReset} showArrow={false}>
-          Send Another Enquiry
+          Edit your message
         </Button>
       </div>
     );
@@ -282,9 +262,6 @@ export const ContactForm: React.FC = () => {
             }`}
           >
             <div className="px-3.5 border-r border-divider flex items-center gap-2 bg-light-surface-container-low shrink-0">
-              <span role="img" aria-label="India">
-                🇮🇳
-              </span>
               <span className="font-mono text-mono-sm text-navy">+91</span>
             </div>
             <div className="relative flex-1">
@@ -323,7 +300,7 @@ export const ContactForm: React.FC = () => {
             }`}
           >
             <div className="flex flex-col">
-              <span className="font-label text-[11px] uppercase tracking-wider text-navy">
+              <span className="eyebrow text-navy">
                 Subject
               </span>
               <span
@@ -336,11 +313,11 @@ export const ContactForm: React.FC = () => {
             </div>
             <span
               aria-hidden="true"
-              className={`material-symbols-outlined text-xl text-navy transition-transform duration-300 ${
-                subjectOpen ? 'rotate-45' : 'rotate-0'
+              className={`text-xl text-navy transition-transform duration-300 ${
+                subjectOpen ? 'rotate-180' : 'rotate-0'
               }`}
             >
-              add
+              ⌄
             </span>
           </button>
 
@@ -363,7 +340,7 @@ export const ContactForm: React.FC = () => {
                     }}
                     className={`w-full text-left px-4 py-3 font-body text-body-md transition-colors cursor-pointer ${
                       subject === option
-                        ? 'bg-lime/30 text-navy font-medium'
+                        ? 'bg-light-surface-container-high text-navy font-medium'
                         : 'text-light-on-surface hover:bg-light-surface-container'
                     }`}
                   >
@@ -408,7 +385,7 @@ export const ContactForm: React.FC = () => {
           )}
         </div>
 
-        {/* Lime Submit Button with Spinner -> Sent check icon */}
+        {/* The form stays local until a school inbox is configured. */}
         <div className="pt-2">
           <Button
             type="submit"
@@ -416,20 +393,12 @@ export const ContactForm: React.FC = () => {
             disabled={submitState !== 'idle'}
             showArrow={submitState === 'idle'}
           >
-            {submitState === 'submitting' ? (
-              <span className="inline-flex items-center gap-2">
-                <span className="w-4 h-4 border-2 border-navy border-t-transparent rounded-full animate-spin" />
-                <span>Sending...</span>
-              </span>
-            ) : submitState === 'sent' ? (
-              <span className="inline-flex items-center gap-2">
-                <span className="material-symbols-outlined text-base" aria-hidden="true">
-                  check_circle
-                </span>
-                <span>Sent</span>
-              </span>
+            {submitState === 'preparing' ? (
+              <span>Preparing…</span>
+            ) : submitState === 'prepared' ? (
+              <span>Prepared</span>
             ) : (
-              <span>Send Message</span>
+              <span>Prepare message</span>
             )}
           </Button>
         </div>

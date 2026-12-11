@@ -8,47 +8,47 @@ import { ProgrammeList, ProgrammeItem } from '../components/ProgrammeList';
 import { Button } from '../components/Button';
 
 const HEALTH_STATS = [
-  { value: 42000, suffix: '+', label: 'Hot balanced mid-day meals served annually' },
-  { value: 480, label: 'Vision, dental & growth screenings per year' },
-  { value: 12, label: 'Annual sports & community yoga mornings' },
+  { value: 'Food', label: 'Energy to learn and play' },
+  { value: 'Movement', label: 'Room to stretch and reset' },
+  { value: 'Care', label: 'A trusted adult to talk to' },
 ];
 
 const WELLBEING_PILLARS: ProgrammeItem[] = [
   {
-    titleLine1: 'Nutritious',
-    titleLine2: 'Mid-Day Meal',
-    subtitle: 'Fresh Kitchen · Organic Greens',
+    titleLine1: 'Food and',
+    titleLine2: 'Energy',
+    subtitle: 'The basics of a good day',
     description:
-      'Balanced rice, dal, seasonal vegetables from our student kitchen garden, and filtered drinking water served in hygienic stainless-steel dining halls.',
+      'Children learn better when they have the energy to take part. Families can ask the school office about current meal and drinking-water arrangements.',
     details: [
-      'Weekly menu reviewed with local nutrition guidance and parent committee oversight',
-      'Dedicated handwashing stations supervised before and after meals',
+      'Ask what food arrangements are in place',
+      'Check how children can access drinking water',
     ],
     thumbSrc: IMAGES.healthMiddayMeal,
     thumbAlt: 'Freshly cooked nutritious mid-day meal',
   },
   {
-    titleLine1: 'Regular Health',
-    titleLine2: 'Check-Ups & Hygiene',
-    subtitle: 'Preventive Paediatric Care',
+    titleLine1: 'Care and',
+    titleLine2: 'Hygiene',
+    subtitle: 'Small habits matter',
     description:
-      'Bi-annual medical camps with Bahanaga community health doctors, dental and eyesight checks, and everyday hygiene habits.',
+      'Clean hands, a safe place to learn and an adult who listens all help children feel ready for the day.',
     details: [
-      'Individual student health cards shared with parents after every screening',
-      'Clean filtered RO drinking water stations across every corridor',
+      'Make time for handwashing',
+      'Tell a trusted adult when something feels wrong',
     ],
     thumbSrc: IMAGES.heroSchoolChildren,
     thumbAlt: 'Healthy primary school students',
   },
   {
-    titleLine1: 'Yoga, P.E.',
-    titleLine2: '& Child Counselling',
-    subtitle: 'Calm Mind · Active Body',
+    titleLine1: 'Movement',
+    titleLine2: 'and Rest',
+    subtitle: 'Learning uses the whole day',
     description:
-      'Daily pranayama and Surya Namaskar, outdoor kho-kho and relay games, and an empathetic listening space for every child.',
+      'A short stretch, a game outside or a quiet moment can help children return to a task with fresh attention.',
     details: [
-      'Daily 25-minute morning yoga & breathing session on the school lawn',
-      'Trained child-wellbeing nodal teacher available throughout school hours',
+      'Move safely and take turns',
+      'Pause when a task feels difficult',
     ],
     thumbSrc: IMAGES.commitmentHealth,
     thumbAlt: 'Children practicing morning yoga outdoors',
@@ -58,41 +58,40 @@ const WELLBEING_PILLARS: ProgrammeItem[] = [
 export const HealthWellbeingPage: React.FC = () => {
   return (
     <main className="min-h-screen">
+      <InnerHero
+        sectionLabel="Wellbeing"
+        headlineLines={['Time to eat.', 'Time to move.']}
+        imageSrc={IMAGES.commitmentHealth}
+        imageAlt="Children gathered outdoors at school."
+      />
+
       <section className="pt-section-md lg:pt-section-lg pb-gutter-md">
-        <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-12 gap-gutter-xl items-end">
-          <div className="col-span-12 lg:col-span-8">
+        <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+          <div className="lg:col-span-8">
             <TwoToneHeading
-              sectionLabel="Health & Wellbeing"
-              line1="Healthy bodies anchor"
-              line2="joyful, fearless minds."
-              as="h1"
+              sectionLabel="Wellbeing"
+              line1="A good school day"
+              line2="makes room to move."
+              as="h2"
               size="display-lg"
             />
           </div>
-          <div className="col-span-12 lg:col-span-4 pb-2">
+          <div className="lg:col-span-4 pb-2">
             <p className="font-body text-body-lg text-body-grey text-pretty">
-              Every school day begins with morning yoga, clean drinking water, freshly cooked mid-day nutrition, and
-              attentive care for every child.
+              Food, movement, rest and care shape how a child feels through the school day. Ask the school office about its current arrangements.
             </p>
           </div>
         </div>
       </section>
-
-      <InnerHero
-        sectionLabel="Morning Yoga & Nutrition · 02 / 05"
-        headlineLines={['Daily nourishment and', 'active outdoor wellbeing.']}
-        imageSrc={IMAGES.commitmentHealth}
-        imageAlt="Children practicing morning yoga on the school lawn"
-      />
 
       {/* Photo Strip */}
       <section className="border-t border-b border-divider py-section-md lg:py-section-lg">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop">
           <div className="mb-gutter-xl">
             <TwoToneHeading
-              sectionLabel="Daily Care"
-              line1="Nourishment, hygiene,"
-              line2="and active outdoor play."
+              sectionLabel="The day"
+              line1="Meals, movement,"
+              line2="and time to reset."
             />
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
@@ -103,7 +102,7 @@ export const HealthWellbeingPage: React.FC = () => {
                 speed={0.96}
                 className="w-full h-[300px] rounded-sm"
               />
-              <span className="font-label text-label-sm uppercase text-navy">01 · Mid-Day Meal</span>
+              <span className="font-label text-label-sm uppercase text-navy">01 · A shared table</span>
             </div>
             <div className="flex flex-col gap-2 md:mt-8">
               <RevealImage
@@ -112,7 +111,7 @@ export const HealthWellbeingPage: React.FC = () => {
                 speed={1.06}
                 className="w-full h-[300px] rounded-sm"
               />
-              <span className="font-label text-label-sm uppercase text-navy">02 · Yoga &amp; Sports</span>
+              <span className="font-label text-label-sm uppercase text-navy">02 · Time outdoors</span>
             </div>
             <div className="flex flex-col gap-2">
               <RevealImage
@@ -121,7 +120,7 @@ export const HealthWellbeingPage: React.FC = () => {
                 speed={0.96}
                 className="w-full h-[300px] rounded-sm"
               />
-              <span className="font-label text-label-sm uppercase text-navy">03 · Child Wellbeing</span>
+              <span className="font-label text-label-sm uppercase text-navy">03 · Learning together</span>
             </div>
           </div>
         </div>
@@ -149,18 +148,18 @@ export const HealthWellbeingPage: React.FC = () => {
       </section>
 
       <section className="py-section-md lg:py-section-lg">
-        <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-12 gap-gutter-lg items-center">
-          <div className="col-span-12 lg:col-span-4">
-            <span className="font-label text-label-sm uppercase text-light-on-surface">Join Our Mission</span>
+        <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+          <div className="lg:col-span-4">
+            <span className="font-label text-label-sm uppercase text-light-on-surface">Ask us</span>
           </div>
-          <div className="col-span-12 lg:col-span-8 flex flex-col gap-gutter-lg">
-            <TwoToneHeading line1="Collaborate" line2="With Us" size="display-lg" />
+          <div className="lg:col-span-8 flex flex-col gap-gutter-lg">
+            <TwoToneHeading line1="What happens" line2="at school?" size="display-lg" />
             <p className="font-body text-body-lg text-body-grey max-w-2xl">
-              Support our mid-day nutrition kitchen or volunteer for our seasonal health check-up camps in Kuruda.
+              Ask which wellbeing services are currently available at the Kuruda school.
             </p>
             <div>
               <Button to="/contact" variant="primary">
-                Contact Us
+                Send a question
               </Button>
             </div>
           </div>

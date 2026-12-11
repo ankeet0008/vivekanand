@@ -10,8 +10,6 @@ export const CookieBanner: React.FC = () => {
 
   const [visible, setVisible] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [analyticsEnabled, setAnalyticsEnabled] = useState(true);
-  const [marketingEnabled, setMarketingEnabled] = useState(false);
 
   const scopeRef = useRef<HTMLDivElement | null>(null);
   const overlayRef = useRef<HTMLDivElement | null>(null);
@@ -69,7 +67,7 @@ export const CookieBanner: React.FC = () => {
     { scope: scopeRef, dependencies: [visible, prefersReducedMotion] }
   );
 
-  // Height tween for Settings panel toggles (Necessary, Analytics, Marketing)
+  // Height tween for the cookie details panel.
   useGSAP(
     () => {
       const panel = settingsPanelRef.current;
@@ -159,76 +157,33 @@ export const CookieBanner: React.FC = () => {
         role="dialog"
         aria-modal="true"
         aria-label="Cookie consent"
-        className="fixed bottom-4 left-4 right-4 sm:right-auto sm:bottom-6 sm:left-6 z-10 bg-light-surface border border-divider rounded-sm p-gutter-lg w-auto sm:w-[400px] shadow-2xl"
+        className="fixed bottom-4 left-4 right-4 sm:right-auto sm:bottom-6 sm:left-6 z-10 bg-light-surface border border-divider rounded-sm p-gutter-lg w-auto sm:w-[400px]"
       >
         <p className="font-body text-body-md text-body-grey mb-gutter-md">
-          We use cookies to ensure you have the best experience on our school portal.{' '}
+          This site stores your cookie choice in this browser. No analytics or marketing tools are active.{' '}
           <Link to="/legal/cookies" className="underline text-navy font-medium">
             View Cookie Policy.
           </Link>
         </p>
 
-        {/* Expandable Settings Panel with Height Tween */}
+        {/* Expandable cookie details panel */}
         <div
           ref={settingsPanelRef}
           style={{ height: 0, opacity: 0 }}
           className="overflow-hidden"
         >
-          <div className="border-t border-b border-divider py-gutter-md mb-gutter-md flex flex-col gap-3">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <p className="font-label text-label-md text-light-on-surface">Necessary</p>
-                <p className="font-body text-body-md text-body-grey text-xs">
-                  Essential for page navigation and form submission.
-                </p>
-              </div>
-              <span className="font-mono text-mono-sm text-navy shrink-0">Active</span>
-            </div>
-
-            <label className="flex items-center justify-between gap-3 cursor-pointer">
-              <div>
-                <p className="font-label text-label-md text-light-on-surface">Analytics</p>
-                <p className="font-body text-body-md text-body-grey text-xs">
-                  Helps us understand which parent circulars are most useful.
-                </p>
-              </div>
-              <input
-                type="checkbox"
-                checked={analyticsEnabled}
-                onChange={(e) => setAnalyticsEnabled(e.target.checked)}
-                className="h-4 w-4 rounded-xs accent-navy cursor-pointer"
-              />
-            </label>
-
-            <label className="flex items-center justify-between gap-3 cursor-pointer">
-              <div>
-                <p className="font-label text-label-md text-light-on-surface">Marketing</p>
-                <p className="font-body text-body-md text-body-grey text-xs">
-                  Shares community event notices and Annual Day announcements.
-                </p>
-              </div>
-              <input
-                type="checkbox"
-                checked={marketingEnabled}
-                onChange={(e) => setMarketingEnabled(e.target.checked)}
-                className="h-4 w-4 rounded-xs accent-navy cursor-pointer"
-              />
-            </label>
+          <div className="border-t border-b border-divider py-gutter-md mb-gutter-md">
+            <p className="font-body text-body-md text-body-grey">
+              Only essential browser storage is used to remember this choice. The site does not load analytics or
+              marketing services.
+            </p>
 
             <button
               type="button"
-              onClick={() =>
-                dismissWithChoice(
-                  JSON.stringify({
-                    necessary: true,
-                    analytics: analyticsEnabled,
-                    marketing: marketingEnabled,
-                  })
-                )
-              }
+              onClick={() => dismissWithChoice('essential-only')}
               className="self-end px-3 py-1.5 border border-navy text-navy hover:bg-navy hover:text-on-navy rounded-sm font-label text-label-sm uppercase transition-colors cursor-pointer"
             >
-              Save Settings
+              Save choice
             </button>
           </div>
         </div>
@@ -245,19 +200,10 @@ export const CookieBanner: React.FC = () => {
           <button
             type="button"
             onClick={() => dismissWithChoice('essential-only')}
-            className="px-3 py-2 border border-divider rounded-sm font-label text-label-md text-light-on-surface hover:border-navy transition-colors cursor-pointer whitespace-nowrap"
-          >
-            Decline All
-          </button>
-          <button
-            type="button"
-            onClick={() => dismissWithChoice('all')}
             className="inline-flex items-center gap-gutter-xs px-4 py-2 bg-lime text-on-lime hover:bg-sky-blue rounded-sm font-label text-label-md transition-colors cursor-pointer whitespace-nowrap"
           >
-            <span className="material-symbols-outlined text-base" aria-hidden="true">
-              arrow_forward
-            </span>
-            <span>Accept All</span>
+            <span aria-hidden="true">→</span>
+            <span>Continue</span>
           </button>
         </div>
       </div>

@@ -1,9 +1,11 @@
 import React, { useRef } from 'react';
 import { gsap, useGSAP } from '../lib/gsap';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { Eyebrow, Headline } from './EditorialType';
 
 interface TwoToneHeadingProps {
   sectionLabel?: string;
+  sectionIndex?: string;
   line1: string;
   line2: string;
   as?: 'h1' | 'h2' | 'h3';
@@ -14,6 +16,7 @@ interface TwoToneHeadingProps {
 
 export const TwoToneHeading: React.FC<TwoToneHeadingProps> = ({
   sectionLabel,
+  sectionIndex,
   line1,
   line2,
   as: Tag = 'h2',
@@ -92,17 +95,13 @@ export const TwoToneHeading: React.FC<TwoToneHeadingProps> = ({
             aria-hidden="true"
             className={`w-2 h-2 inline-block origin-center ${dark ? 'bg-lime' : 'bg-light-on-surface'}`}
           />
-          <span
-            className={`font-label text-label-sm uppercase ${
-              dark ? 'text-dark-on-surface-variant' : 'text-body-grey'
-            }`}
-          >
+          <Eyebrow index={sectionIndex} className={dark ? 'text-dark-on-surface-variant' : 'text-body-grey'}>
             {sectionLabel}
-          </span>
+          </Eyebrow>
         </div>
       )}
 
-      <Tag className={sizeClass}>
+      <Headline as={Tag} className={sizeClass}>
         <span className="block overflow-hidden">
           <span
             ref={line1Ref}
@@ -120,10 +119,19 @@ export const TwoToneHeading: React.FC<TwoToneHeadingProps> = ({
               dark ? 'text-dark-on-surface-variant/75' : 'text-headline-muted'
             }`}
           >
-            {line2}
+            {(() => {
+              const splitAt = line2.lastIndexOf(' ');
+              if (splitAt < 0) return <em>{line2}</em>;
+              return (
+                <>
+                  {line2.slice(0, splitAt + 1)}
+                  <em>{line2.slice(splitAt + 1)}</em>
+                </>
+              );
+            })()}
           </span>
         </span>
-      </Tag>
+      </Headline>
     </div>
   );
 };

@@ -1,11 +1,11 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { Flip } from '../lib/gsap';
-import { RESOURCES, ResourceItem } from '../data/schoolData';
+import { IMAGES, RESOURCES, ResourceItem } from '../data/schoolData';
 import { useSmoothScroll } from '../components/SmoothScroll';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
-import { TwoToneHeading } from '../components/TwoToneHeading';
+import { InnerHero } from '../components/InnerHero';
 
-const CATEGORIES = ['All', 'Forms', 'Syllabus', 'Calendar', 'Fee Structure', 'Circulars'] as const;
+const CATEGORIES = ['All', 'Reading', 'Number work', 'Writing', 'Family guide'] as const;
 
 export const ResourcesPage: React.FC = () => {
   const [activeCat, setActiveCat] = useState<(typeof CATEGORIES)[number]>('All');
@@ -82,16 +82,16 @@ export const ResourcesPage: React.FC = () => {
 
   return (
     <main className="min-h-screen">
-      <section className="pt-section-md lg:pt-section-lg pb-gutter-xl border-b border-divider">
-        <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop flex flex-col md:flex-row md:items-end justify-between gap-gutter-xl">
-          <TwoToneHeading
-            sectionLabel="Parent & School Downloads"
-            line1="Resources"
-            line2="& Circulars"
-            as="h1"
-            size="display-lg"
-          />
+      <InnerHero
+        sectionLabel="Resources"
+        headlineLines={['Small ideas', 'to try together.']}
+        imageSrc={IMAGES.learningStripComputers}
+        imageAlt="Books and learning materials in the school library."
+        subtitle="Short activities for reading, number work, writing and asking questions together at home."
+      />
 
+      <section className="py-gutter-md border-b border-divider">
+        <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop flex justify-end">
           {/* Expanding Search Field on Focus */}
           <div
             className={`transition-all duration-300 ease-out w-full ${
@@ -99,7 +99,7 @@ export const ResourcesPage: React.FC = () => {
             }`}
           >
             <label className="sr-only" htmlFor="res-search">
-              Search documents
+              Find a learning note
             </label>
             <div className="relative flex items-center">
               <span
@@ -115,7 +115,7 @@ export const ResourcesPage: React.FC = () => {
                 onFocus={() => setSearchFocused(true)}
                 onBlur={() => setSearchFocused(false)}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search forms, syllabus..."
+                placeholder="Search learning notes"
                 className="w-full border border-divider rounded-sm pl-10 pr-4 py-3 font-body text-body-md focus:border-navy focus:outline-none transition-colors"
               />
             </div>
@@ -146,7 +146,7 @@ export const ResourcesPage: React.FC = () => {
             })}
           </div>
 
-          {/* Downloadable Documents List */}
+          {/* Printable learning notes */}
           <div ref={listRef} className="border-t border-b border-divider divide-y divide-divider">
             {filtered.length === 0 ? (
               <div className="py-gutter-xl text-center">
@@ -183,7 +183,7 @@ export const ResourcesPage: React.FC = () => {
                       onClick={() => openModal(item)}
                       className="px-4 py-2.5 border border-divider rounded-sm font-label text-label-md text-navy hover:border-navy cursor-pointer"
                     >
-                      View Summary
+                      Read details
                     </button>
                     <button
                       type="button"

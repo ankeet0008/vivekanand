@@ -13,50 +13,42 @@ export const SCHOOL_VALUES: ValueEntry[] = [
   {
     title: 'Fearlessness (Abhaya)',
     sanskrit: 'अभय',
-    description:
-      'Every student learns to ask questions freely, step onto a stage with poise, and face new challenges without hesitation.',
+    description: 'Ask the question aloud. Try the unfamiliar task. Begin again.',
   },
   {
     title: 'Curiosity & Enquiry',
     sanskrit: 'जिज्ञासा',
-    description:
-      'Rooted in hands-on science experiments, local nature walks, and active questioning rather than silent rote memorisation.',
+    description: 'Look closely. Ask why. Test an idea with what is at hand.',
   },
   {
     title: 'Integrity & Truth',
     sanskrit: 'सत्य',
-    description:
-      'Daily reflection encourages children to speak honestly, honour promises to classmates, and care for shared school property.',
+    description: 'Speak plainly. Keep a promise. Care for the things everyone uses.',
   },
   {
     title: 'Service (Seva)',
     sanskrit: 'सेवा',
-    description:
-      'Compassion grows through helping younger Balvatika peers, tending the kitchen garden, and keeping Kuruda’s campus clean.',
+    description: 'Notice what needs doing. Offer a hand.',
   },
   {
     title: 'Self-Reliance',
     sanskrit: 'आत्मनिर्भरता',
-    description:
-      'Practical skills in sewing, clay craft, basic computing, and teamwork cultivate dignity of labour and quiet independence.',
+    description: 'Do what you can on your own. Ask for help when you need it.',
   },
   {
     title: 'Cultural Roots',
     sanskrit: 'संस्कृति',
-    description:
-      'Deep pride in Odia literature, Sanskrit shlokas, and classical arts connects heritage effortlessly with modern classrooms.',
+    description: 'Odia words, songs and local stories can give a lesson a familiar place to begin.',
   },
   {
     title: 'Joyful Discipline',
     sanskrit: 'अनुशासन',
-    description:
-      'Consistent morning yoga, shared lunch prayer, and respectful listening create calm rhythm without fear or harshness.',
+    description: 'Listen. Take turns. Leave the desk ready for the next lesson.',
   },
   {
     title: 'Community Kinship',
     sanskrit: 'एकता',
-    description:
-      'Teachers, parents, grandparents, and neighbours stand side by side so every rural child feels known and supported.',
+    description: 'Open conversations between families and teachers help children find support.',
   },
 ];
 
@@ -120,6 +112,7 @@ export const ValuesSection: React.FC<ValuesSectionProps> = ({ values = SCHOOL_VA
   return (
     <section
       ref={scopeRef}
+      data-scroll-reveal-exclude
       className="bg-navy text-on-navy min-h-screen flex items-center py-section-lg"
     >
       <div className="max-w-[1440px] w-full mx-auto px-page-margin-mobile lg:px-page-margin-desktop">
@@ -132,7 +125,7 @@ export const ValuesSection: React.FC<ValuesSectionProps> = ({ values = SCHOOL_VA
             </div>
             <h2 className="font-display text-display-md text-on-navy">Guided by</h2>
             <p className="font-body text-body-md text-dark-on-surface-variant mt-gutter-md max-w-xs">
-              Eight living principles inspired by Swami Vivekananda’s vision of character-building education.
+              Principles for the classroom: be curious, speak truthfully, help where you can and try again.
             </p>
             <div className="mt-gutter-lg font-mono text-mono-sm text-lime tabular-nums">
               0{activeIndex + 1} / 0{values.length}
@@ -161,10 +154,10 @@ export const ValuesSection: React.FC<ValuesSectionProps> = ({ values = SCHOOL_VA
                         0{idx + 1}
                       </span>
                       <h3
-                        className={`font-display transition-all duration-300 ${
+                        className={`transition-all duration-300 ${
                           isActive
-                            ? 'text-2xl lg:text-[2rem] text-on-navy font-normal'
-                            : 'text-base lg:text-lg text-dark-on-surface-variant/55 group-hover:text-on-navy font-light'
+                            ? 'h2 text-on-navy'
+                            : 'h3 text-dark-on-surface-variant/75 group-hover:text-on-navy'
                         }`}
                       >
                         {val.title}

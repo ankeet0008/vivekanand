@@ -220,7 +220,7 @@ export const FeaturedCarousel: React.FC = () => {
           <div className="flex flex-col gap-gutter-md">
             <div className="flex items-center justify-between gap-4">
               <Button to={`/insights/${current.slug}`} variant="primary">
-                Read Full Story
+                Read story
               </Button>
               <span className="font-mono text-mono-sm text-dark-on-surface-variant">
                 {isPaused ? 'Paused' : 'Auto · 6s'}

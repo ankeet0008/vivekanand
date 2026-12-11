@@ -9,98 +9,95 @@ import { StatsGrid } from '../components/StatsGrid';
 import { RevealImage } from '../components/RevealImage';
 import { ProgrammeList, ProgrammeItem } from '../components/ProgrammeList';
 import { Button } from '../components/Button';
+import { PullQuote } from '../components/EditorialType';
 
 const LEARNING_STATS = [
-  { value: 240, suffix: '+', label: 'Students enrolled from Balvatika to Class 5' },
-  { value: 14, label: 'Trained primary educators and mentors' },
-  { value: 8, label: 'Bright, ventilated learning classrooms' },
-  { value: 2400, suffix: '+', label: 'Odia, English & illustrated science library books' },
-  { value: 6, label: 'Student activity clubs across science & arts' },
-  { value: 18, suffix: ':1', label: 'Student-to-teacher ratio for personal care' },
+  { value: 'Read', label: 'Meet a new idea' },
+  { value: 'Try', label: 'Work it through' },
+  { value: 'Explain', label: 'Share the reasoning' },
 ];
 
 const PROGRAMMES: ProgrammeItem[] = [
   {
-    titleLine1: 'Pre-Primary',
-    titleLine2: 'Balvatika (Ages 3–5)',
-    subtitle: 'Foundational Stage · Play-Way',
+    titleLine1: 'First',
+    titleLine2: 'Discoveries',
+    subtitle: 'Early learning',
     description:
-      'Play-way storytelling, Odia and English phonics, rhythmic movement, clay modelling, and gentle social habits in a warm, home-like room.',
+      'Stories, sounds, shapes and hands-on tasks give young learners room to explore at their own pace.',
     details: [
-      'Timings: 8:00 AM – 11:30 AM (Monday to Saturday)',
-      'Morning mid-day nutrition & supervised outdoor sand-play',
-      'Termly parent conversations instead of written tests',
+      'Listen, speak and notice new words',
+      'Sort, count and compare',
+      'Make, draw and describe',
     ],
     thumbSrc: IMAGES.learningStripPlay,
     thumbAlt: 'Balvatika children playing with wooden blocks',
   },
   {
-    titleLine1: 'Classes 1 – 2',
-    titleLine2: 'Foundational Years',
-    subtitle: 'Ages 6–8 · Bilingual Literacy',
+    titleLine1: 'Building',
+    titleLine2: 'Foundations',
+    subtitle: 'Reading, writing and number work',
     description:
-      'Structured reading and writing in Odia and English, concrete arithmetic with manipulatives, nature walks around Kuruda, and daily moral stories.',
+      'Reading, writing and number work grow through regular practice, clear examples and time to ask questions.',
     details: [
-      'Timings: 7:30 AM – 1:00 PM',
-      'Bilingual storybooks and number-sense kits in every desk group',
-      'Continuous joyful assessment without high-stakes exam anxiety',
+      'Read a passage and talk about it',
+      'Try a sum in more than one way',
+      'Put a new idea into your own words',
     ],
     thumbSrc: IMAGES.commitmentLearning,
     thumbAlt: 'Primary students reading bilingual storybooks',
   },
   {
-    titleLine1: 'Classes 3 – 5',
-    titleLine2: 'Preparatory Wing',
-    subtitle: 'Ages 8–11 · Inquiry & STEM',
+    titleLine1: 'Growing',
+    titleLine2: 'Independence',
+    subtitle: 'Ideas, evidence and explanation',
     description:
-      'Independent reading, environmental science projects, basic computer literacy, Sanskrit shlokas, and student-led morning assemblies.',
+      'Longer texts and bigger questions invite learners to compare ideas, look for evidence and explain a solution.',
     details: [
-      'Timings: 7:30 AM – 1:30 PM',
-      'Annual Science Fair project mentoring & kitchen-garden observation',
-      'Computer basics & block-level scholarship readiness',
+      'Notice patterns in the world around us',
+      'Plan a small piece of work',
+      'Explain what changed and why',
     ],
     thumbSrc: IMAGES.featuredScienceFair,
-    thumbAlt: 'Class 5 students presenting science exhibition models',
+    thumbAlt: 'Students presenting a science project',
   },
 ];
 
 export const LearningClassesPage: React.FC = () => {
   return (
     <main className="min-h-screen">
-      {/* 1. Editorial Intro Split */}
+      {/* Full-screen opening image */}
+      <InnerHero
+        sectionLabel="Learning"
+        headlineLines={['Read a line. Work a sum.', 'Then ask why.']}
+        imageSrc={IMAGES.learningHeroClassroom}
+        imageAlt="Students taking part in a classroom lesson."
+      />
+
+      {/* Intro follows the image */}
       <section className="pt-section-md lg:pt-section-lg pb-gutter-md">
-        <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-12 gap-gutter-xl items-end">
-          <div className="col-span-12 lg:col-span-8">
+        <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+          <div className="lg:col-span-8">
             <TwoToneHeading
-              sectionLabel="Learning & Classes"
-              line1="Education is the cornerstone"
-              line2="of character and lifelong curiosity."
-              as="h1"
+              sectionLabel="Learning"
+              line1="We learn by"
+              line2="asking why."
+              as="h2"
               size="display-lg"
             />
           </div>
-          <div className="col-span-12 lg:col-span-4 flex flex-col gap-gutter-md pb-2">
+          <div className="lg:col-span-4 flex flex-col gap-gutter-md pb-2">
             <p className="font-body text-body-lg text-body-grey text-pretty">
-              From Balvatika to Class 5 in Kuruda, Bahanaga, every classroom fosters bilingual fluency in Odia and
-              English alongside fearless self-expression.
+              A good lesson leaves room to read, practise, compare ideas and ask the question that comes next.
             </p>
           </div>
         </div>
       </section>
 
-      {/* 2. InnerHero with Parallax & Progress Bar */}
-      <InnerHero
-        sectionLabel="Foundational Stage · Balvatika – Class 5"
-        headlineLines={['Joyful classrooms built for', 'curious primary minds.']}
-        imageSrc={IMAGES.learningHeroClassroom}
-        imageAlt="Indian primary school students raising hands in a sunlit classroom"
-      />
-
       {/* 3. Word-by-Word Scroll Fill Statement */}
       <section className="border-t border-b border-divider py-section-md lg:py-section-lg">
         <div className="max-w-4xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop text-center">
           <ScrollFillText
-            text="We believe primary education is not rote memorisation—it is the quiet awakening of courage, clear thinking, and joy in every child across Kuruda and Bahanaga."
+            text="A word read aloud. A sum tried again. A question carried home."
             className="font-display text-display-md leading-tight"
           />
         </div>
@@ -110,18 +107,18 @@ export const LearningClassesPage: React.FC = () => {
       <StackedPanels
         panels={[
           {
-            label: '01 · Child-First Pedagogy',
-            headlineLines: ['We believe everything begins', 'with attentive listening.'],
+            label: '01 · The classroom',
+            headlineLines: ['Start with the question.', 'Stay for the answer.'],
             description:
-              'Small groups and warm Odia-English instruction help every learner ask questions openly from day one.',
+              'Read a line, work through an example, then explain the thinking behind it.',
             imageSrc: IMAGES.impactBannerLearning,
             imageAlt: 'Students raising hands enthusiastically in class',
           },
           {
-            label: '02 · Dedicated Mentorship',
-            headlineLines: ['Patient teachers build', 'lifelong self-belief.'],
+            label: '02 · The teacher',
+            headlineLines: ['A clear explanation.', 'Another try.'],
             description:
-              'With an 18:1 student-teacher ratio, mentors track every child’s reading fluency, number sense, and emotional confidence.',
+              'A clear explanation can turn a difficult first attempt into a useful next step.',
             imageSrc: IMAGES.impactBannerTeachers,
             imageAlt: 'Teacher guiding students with a classroom globe',
           },
@@ -132,9 +129,9 @@ export const LearningClassesPage: React.FC = () => {
       <section className="border-b border-divider pt-section-md lg:pt-section-lg">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop">
           <TwoToneHeading
-            sectionLabel="Classroom Practice"
-            line1="Eight daily rhythms"
-            line2="of active primary learning."
+            sectionLabel="In class"
+            line1="Books, slates,"
+            line2="and open questions."
           />
         </div>
         <PhotoStrip />
@@ -144,9 +141,9 @@ export const LearningClassesPage: React.FC = () => {
       <section id="stats" className="border-b border-divider py-section-md lg:py-section-lg bg-light-surface-container-low">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop flex flex-col gap-gutter-xl">
           <TwoToneHeading
-            sectionLabel="At a Glance"
-            line1="Measurable depth"
-            line2="across every grade."
+            sectionLabel="A learning rhythm"
+            line1="Read. Try."
+            line2="Explain."
           />
           <StatsGrid stats={LEARNING_STATS} />
         </div>
@@ -160,11 +157,11 @@ export const LearningClassesPage: React.FC = () => {
           speed={1.06}
           className="absolute inset-0 w-full h-full opacity-45"
         />
-        <div className="relative z-10 max-w-4xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop text-center flex flex-col gap-gutter-md">
+        <div className="relative z-10 max-w-4xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop flex flex-col gap-gutter-md">
           <span className="font-label text-label-sm uppercase text-lime">Swami Vivekananda</span>
-          <blockquote className="font-display text-display-md text-on-navy text-balance">
-            “Education is the manifestation of the perfection already in man.”
-          </blockquote>
+          <PullQuote author="Swami Vivekananda">
+            Education is the manifestation of the perfection already in man.
+          </PullQuote>
         </div>
       </section>
 
@@ -173,9 +170,9 @@ export const LearningClassesPage: React.FC = () => {
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop">
           <div className="mb-gutter-xl">
             <TwoToneHeading
-              sectionLabel="Curriculum"
-              line1="Classes &"
-              line2="Learning Programmes"
+              sectionLabel="Classrooms"
+              line1="What we teach,"
+              line2="day by day."
             />
           </div>
           <ProgrammeList items={PROGRAMMES} />
@@ -184,21 +181,21 @@ export const LearningClassesPage: React.FC = () => {
 
       {/* 9. Closing Collaborate CTA */}
       <section id="collaborate" className="py-section-md lg:py-section-lg">
-        <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-12 gap-gutter-lg items-center">
-          <div className="col-span-12 lg:col-span-4">
-            <span className="font-label text-label-sm uppercase text-light-on-surface">Join Our Mission</span>
+        <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+          <div className="lg:col-span-4">
+            <span className="font-label text-label-sm uppercase text-light-on-surface">Visit</span>
           </div>
-          <div className="col-span-12 lg:col-span-8 flex flex-col gap-gutter-lg">
-            <TwoToneHeading line1="Collaborate" line2="With Us" size="display-lg" />
+          <div className="lg:col-span-8 flex flex-col gap-gutter-lg">
+            <TwoToneHeading line1="Come see" line2="the school." size="display-lg" />
             <p className="font-body text-body-lg text-body-grey max-w-2xl text-pretty">
-              Visit our classrooms in Kuruda, speak with our teachers, or support our school library and scholarship fund.
+              Ask the school office about a convenient time to visit and see the classrooms.
             </p>
             <div className="flex flex-wrap items-center gap-gutter-md">
               <Button to="/admissions" variant="primary">
-                Admissions
+                Ask about admission
               </Button>
               <Button to="/contact" variant="secondary">
-                Contact Us
+                Send a question
               </Button>
             </div>
           </div>

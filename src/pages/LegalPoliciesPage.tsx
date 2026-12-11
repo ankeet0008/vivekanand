@@ -1,39 +1,23 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { useSmoothScroll } from '../components/SmoothScroll';
-import { TwoToneHeading } from '../components/TwoToneHeading';
+import { IMAGES } from '../data/schoolData';
+import { InnerHero } from '../components/InnerHero';
 
 export const LegalPoliciesPage: React.FC = () => {
   const { type } = useParams<{ type?: string }>();
-  const { scrollTo } = useSmoothScroll();
 
   const activeSection =
     type === 'terms' ? 'terms' : type === 'cookies' ? 'cookies' : 'privacy';
 
-  useEffect(() => {
-    if (!type) return;
-    const el = document.getElementById(activeSection);
-    if (el) {
-      const t = window.setTimeout(() => {
-        scrollTo(el, { duration: 0.85, offset: -112 });
-      }, 360);
-      return () => window.clearTimeout(t);
-    }
-  }, [type, activeSection, scrollTo]);
-
   return (
     <main className="min-h-screen">
-      <section className="pt-section-md lg:pt-section-lg pb-gutter-xl border-b border-divider">
-        <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop">
-          <TwoToneHeading
-            sectionLabel="Last Updated: 01 February 2026"
-            line1="Privacy Policy,"
-            line2="Terms & Cookies"
-            as="h1"
-            size="display-lg"
-          />
-        </div>
-      </section>
+      <InnerHero
+        sectionLabel="Policies"
+        headlineLines={['Privacy, terms', 'and cookies.']}
+        imageSrc={IMAGES.heritageVivekanandaPortrait}
+        imageAlt="A portrait of Swami Vivekananda."
+        subtitle="Read how this site handles information and what to know before relying on its content."
+      />
 
       <section className="py-section-md lg:py-section-lg">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
@@ -79,44 +63,44 @@ export const LegalPoliciesPage: React.FC = () => {
             <section
               id="privacy"
               className={`flex flex-col gap-3 scroll-mt-28 transition-colors ${
-                activeSection === 'privacy' ? 'border-l-2 border-lime pl-4' : ''
+                activeSection === 'privacy' ? 'border-l-2 border-navy pl-4' : ''
               }`}
             >
               <h2 className="font-headline text-headline-md text-light-on-surface">
                 1. Privacy Policy
               </h2>
               <p className="font-body text-body-lg text-body-grey">
-                Vivekananda ShikyaKendra respects the privacy of every parent, guardian, student, and visitor.
-                Information submitted through admissions or contact forms is used solely for school communication and
-                student enrolment in Kuruda, Bahanaga, Balasore.
+                The contact and admissions forms on this site are previews. They do not send or save the details you
+                enter; those values remain only in the open page and are cleared when you leave or refresh it. Please
+                do not enter sensitive personal information.
               </p>
             </section>
             <section
               id="terms"
               className={`border-t border-divider pt-gutter-lg flex flex-col gap-3 scroll-mt-28 transition-colors ${
-                activeSection === 'terms' ? 'border-l-2 border-lime pl-4' : ''
+                activeSection === 'terms' ? 'border-l-2 border-navy pl-4' : ''
               }`}
             >
               <h2 className="font-headline text-headline-md text-light-on-surface">
                 2. Terms &amp; Conditions
               </h2>
               <p className="font-body text-body-lg text-body-grey">
-                All school circulars, academic calendars, and fee schedules published on this website are subject to
-                updates by the School Management Committee prior to each academic term.
+                Site content is general information, not an official notice about current classes, fees, schedules or
+                admission availability. Confirm those details directly with the school office before making plans.
               </p>
             </section>
             <section
               id="cookies"
               className={`border-t border-divider pt-gutter-lg flex flex-col gap-3 scroll-mt-28 transition-colors ${
-                activeSection === 'cookies' ? 'border-l-2 border-lime pl-4' : ''
+                activeSection === 'cookies' ? 'border-l-2 border-navy pl-4' : ''
               }`}
             >
               <h2 className="font-headline text-headline-md text-light-on-surface">
                 3. Cookie Policy
               </h2>
               <p className="font-body text-body-lg text-body-grey">
-                We use essential cookies to remember your consent preferences and ensure smooth navigation across
-                pages. You may decline non-essential cookies at any time using the cookie settings banner.
+                This site uses browser storage only to remember your cookie choice. No analytics or marketing services
+                are active.
               </p>
             </section>
           </div>

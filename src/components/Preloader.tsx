@@ -190,7 +190,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onHeroReady }) => {
       <div className="flex flex-col-reverse md:flex-row md:items-end justify-between gap-6 border-t border-divider pt-gutter-lg">
         <div
           ref={counterWrapRef}
-          className="font-stat font-light text-[clamp(4.5rem,11vw,9rem)] leading-none tracking-[-0.04em] text-navy tabular-nums flex items-baseline select-none"
+          className="stat font-stat text-navy tabular-nums flex items-baseline select-none"
         >
           {/* Hundreds */}
           <span className="inline-block h-[1em] overflow-hidden">
@@ -222,11 +222,11 @@ export const Preloader: React.FC<PreloaderProps> = ({ onHeroReady }) => {
             </span>
           </span>
 
-          <span className="ml-1 text-[0.55em] text-headline-muted font-light">%</span>
+          <span className="ml-1 text-body-md text-headline-muted">%</span>
         </div>
 
         <p className="font-body text-body-md text-body-grey max-w-xs">
-          Nurturing fearless minds in Kuruda, Bahanaga, Balasore, Odisha.
+          At Kuruda, the bell marks the start.
         </p>
       </div>
     </div>

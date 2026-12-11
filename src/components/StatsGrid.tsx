@@ -1,9 +1,10 @@
 import React, { useRef } from 'react';
 import { gsap, useGSAP } from '../lib/gsap';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { Stat } from './EditorialType';
 
 export interface StatItem {
-  value: number;
+  value: number | string;
   suffix?: string;
   label: string;
   footnote?: string;
@@ -14,6 +15,9 @@ interface StatsGridProps {
   columnsClassName?: string;
   dark?: boolean;
 }
+
+const displayValue = (value: StatItem['value']) =>
+  typeof value === 'number' ? value.toLocaleString('en-IN') : value;
 
 export const StatsGrid: React.FC<StatsGridProps> = ({
   stats,
@@ -34,8 +38,7 @@ export const StatsGrid: React.FC<StatsGridProps> = ({
       if (prefersReducedMotion) {
         cards.forEach((card) => {
           const numEl = card.querySelector<HTMLElement>('.stat-number');
-          const targetVal = Number(card.dataset.target || '0');
-          if (numEl) numEl.textContent = targetVal.toLocaleString('en-IN');
+          if (numEl) numEl.textContent = card.dataset.displayValue || '';
           const cap = card.querySelector<HTMLElement>('.stat-caption');
           const line = card.querySelector<HTMLElement>('.stat-divider');
           if (cap) gsap.set(cap, { y: 0, opacity: 1 });
@@ -56,7 +59,7 @@ export const StatsGrid: React.FC<StatsGridProps> = ({
         const numEl = card.querySelector<HTMLElement>('.stat-number');
         const cap = card.querySelector<HTMLElement>('.stat-caption');
         const line = card.querySelector<HTMLElement>('.stat-divider');
-        const targetVal = Number(card.dataset.target || '0');
+        const targetVal = Number(card.dataset.target);
         const counter = { val: 0 };
         const offset = idx * 0.15;
 
@@ -69,7 +72,7 @@ export const StatsGrid: React.FC<StatsGridProps> = ({
           );
         }
 
-        if (numEl) {
+        if (numEl && Number.isFinite(targetVal)) {
           tl.to(
             counter,
             {
@@ -82,6 +85,8 @@ export const StatsGrid: React.FC<StatsGridProps> = ({
             },
             offset
           );
+        } else if (numEl) {
+          numEl.textContent = card.dataset.displayValue || '';
         }
 
         if (cap) {
@@ -102,7 +107,8 @@ export const StatsGrid: React.FC<StatsGridProps> = ({
       {stats.map((item) => (
         <div
           key={item.label}
-          data-target={item.value}
+          data-target={typeof item.value === 'number' ? item.value : undefined}
+          data-display-value={displayValue(item.value)}
           className="stat-card pt-gutter-md relative"
         >
           <div
@@ -111,36 +117,24 @@ export const StatsGrid: React.FC<StatsGridProps> = ({
               dark ? 'bg-dark-outline-variant' : 'bg-divider'
             }`}
           />
-          <div
-            className={`font-stat text-stat-xl tabular-nums flex items-baseline ${
-              dark ? 'text-on-navy' : 'text-navy'
-            }`}
-          >
-            <span className="stat-number">
-              {prefersReducedMotion ? item.value.toLocaleString('en-IN') : '0'}
-            </span>
-            {item.suffix && (
-              <span className={dark ? 'text-lime' : 'text-headline-muted'}>{item.suffix}</span>
-            )}
-          </div>
-          <div className="stat-caption mt-2">
-            <p
-              className={`font-body text-body-md ${
-                dark ? 'text-dark-on-surface-variant' : 'text-body-grey'
-              }`}
-            >
-              {item.label}
-            </p>
-            {item.footnote && (
-              <span
-                className={`font-mono text-mono-sm mt-1 block ${
-                  dark ? 'text-dark-on-surface-variant/75' : 'text-headline-muted'
-                }`}
-              >
-                {item.footnote}
-              </span>
-            )}
-          </div>
+          <Stat
+            className="pt-gutter-md"
+            value={
+              <>
+                <span className="stat-number">
+                  {prefersReducedMotion || typeof item.value === 'string' ? displayValue(item.value) : '0'}
+                </span>
+                {item.suffix && typeof item.value === 'number' && (
+                  <span className={dark ? 'text-lime' : 'text-headline-muted'}>{item.suffix}</span>
+                )}
+              </>
+            }
+            label={item.label}
+            footnote={item.footnote}
+            valueClassName={`flex items-baseline ${dark ? 'text-on-navy' : 'text-navy'}`}
+            labelClassName={dark ? 'text-dark-on-surface-variant' : 'text-body-grey'}
+            footnoteClassName={dark ? 'text-dark-on-surface-variant/75' : 'text-headline-muted'}
+          />
         </div>
       ))}
     </div>

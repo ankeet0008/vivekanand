@@ -1,6 +1,7 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { gsap, useGSAP } from '../lib/gsap';
-import { useIsTouchDevice, usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { IMAGE_SRCSETS } from '../data/schoolData';
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 export interface StackedPanelItem {
   label: string;
@@ -22,9 +23,18 @@ export const StackedPanels: React.FC<StackedPanelsProps> = ({ panels }) => {
   const panel2Ref = useRef<HTMLDivElement | null>(null);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
   const [activeIdx, setActiveIdx] = useState(0);
+  const [isCompactViewport, setIsCompactViewport] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth < 768
+  );
 
   const prefersReducedMotion = usePrefersReducedMotion();
-  const isTouch = useIsTouchDevice();
+  const useStaticPanels = prefersReducedMotion || isCompactViewport;
+
+  useEffect(() => {
+    const updateViewport = () => setIsCompactViewport(window.innerWidth < 768);
+    window.addEventListener('resize', updateViewport);
+    return () => window.removeEventListener('resize', updateViewport);
+  }, []);
 
   useGSAP(
     () => {
@@ -38,7 +48,7 @@ export const StackedPanels: React.FC<StackedPanelsProps> = ({ panels }) => {
       const p1Lines = p1.querySelectorAll('.panel-line-inner');
       const p2Lines = p2.querySelectorAll('.panel-line-inner');
 
-      if (prefersReducedMotion || isTouch || window.innerWidth < 768) {
+      if (useStaticPanels) {
         gsap.set([p1Lines, p2Lines], { yPercent: 0, opacity: 1 });
         return;
       }
@@ -120,24 +130,27 @@ export const StackedPanels: React.FC<StackedPanelsProps> = ({ panels }) => {
           0
         );
     },
-    { scope: scopeRef, dependencies: [prefersReducedMotion, isTouch] }
+    { scope: scopeRef, dependencies: [useStaticPanels] }
   );
 
   // Stacked fallback on small screens / touch / reduced motion
-  if (prefersReducedMotion || isTouch) {
+  if (useStaticPanels) {
     return (
-      <section ref={scopeRef} className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop py-section-md flex flex-col gap-gutter-lg">
+      <section ref={scopeRef} data-scroll-reveal-exclude className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop py-section-md flex flex-col gap-gutter-lg">
         {panels.map((panel, idx) => (
           <div key={idx} className="relative h-[420px] md:h-[540px] rounded-md overflow-hidden bg-navy">
             <img
               src={panel.imageSrc}
+              srcSet={IMAGE_SRCSETS[panel.imageSrc]}
+              sizes="100vw"
               alt={panel.imageAlt}
-              referrerPolicy="no-referrer"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/40 to-transparent" />
             <div className="absolute bottom-6 left-6 right-6 lg:bottom-12 lg:left-12 text-on-navy max-w-2xl">
-              <span className="font-label text-label-sm uppercase text-lime block mb-2">{panel.label}</span>
+              <span className="font-label text-label-sm uppercase text-white/80 block mb-2">{panel.label}</span>
               <h3 className="font-display text-display-md mb-3">{panel.headlineLines.join(' ')}</h3>
               <p className="font-body text-body-lg text-dark-on-surface-variant">{panel.description}</p>
             </div>
@@ -148,7 +161,7 @@ export const StackedPanels: React.FC<StackedPanelsProps> = ({ panels }) => {
   }
 
   return (
-    <section ref={scopeRef} className="relative w-full">
+    <section ref={scopeRef} data-scroll-reveal-exclude className="relative w-full">
       <div
         ref={stageRef}
         className="relative w-full h-screen min-h-[600px] overflow-hidden bg-navy"
@@ -160,8 +173,11 @@ export const StackedPanels: React.FC<StackedPanelsProps> = ({ panels }) => {
         >
           <img
             src={panels[0].imageSrc}
+            srcSet={IMAGE_SRCSETS[panels[0].imageSrc]}
+            sizes="100vw"
             alt={panels[0].imageAlt}
-            referrerPolicy="no-referrer"
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/35 to-navy/15" />
@@ -171,7 +187,7 @@ export const StackedPanels: React.FC<StackedPanelsProps> = ({ panels }) => {
             className="absolute inset-0 bg-black opacity-0 pointer-events-none"
           />
           <div className="absolute bottom-14 left-6 right-6 lg:left-16 lg:bottom-20 max-w-2xl text-on-navy">
-            <span className="font-label text-label-sm uppercase text-lime block mb-3">
+            <span className="font-label text-label-sm uppercase text-white/80 block mb-3">
               {panels[0].label}
             </span>
             <h3 className="font-display text-display-md mb-4">
@@ -190,17 +206,20 @@ export const StackedPanels: React.FC<StackedPanelsProps> = ({ panels }) => {
         {/* Panel 2 (slides over panel 1) */}
         <div
           ref={panel2Ref}
-          className="hidden md:block absolute inset-0 w-full h-full will-change-transform shadow-2xl"
+          className="hidden md:block absolute inset-0 w-full h-full will-change-transform"
         >
           <img
             src={panels[1].imageSrc}
+            srcSet={IMAGE_SRCSETS[panels[1].imageSrc]}
+            sizes="100vw"
             alt={panels[1].imageAlt}
-            referrerPolicy="no-referrer"
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/35 to-navy/15" />
           <div className="absolute bottom-14 left-6 right-6 lg:left-16 lg:bottom-20 max-w-2xl text-on-navy">
-            <span className="font-label text-label-sm uppercase text-lime block mb-3">
+            <span className="font-label text-label-sm uppercase text-white/80 block mb-3">
               {panels[1].label}
             </span>
             <h3 className="font-display text-display-md mb-4">
@@ -224,7 +243,7 @@ export const StackedPanels: React.FC<StackedPanelsProps> = ({ panels }) => {
           <div className="w-28 h-[2px] bg-white/30 overflow-hidden" aria-hidden="true">
             <div
               ref={progressBarRef}
-              className="w-full h-full bg-lime origin-left scale-x-[0.08]"
+              className="w-full h-full bg-white origin-left scale-x-[0.08]"
             />
           </div>
         </div>

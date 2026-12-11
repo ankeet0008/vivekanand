@@ -112,7 +112,7 @@ export const CommitmentsList: React.FC<CommitmentsListProps> = ({ items }) => {
                   to={item.to}
                   className="inline-flex items-center gap-2 font-label text-label-md text-navy hover:text-saffron transition-colors"
                 >
-                  <span>More Information</span>
+                  <span>Read more</span>
                   <span className="material-symbols-outlined text-base" aria-hidden="true">
                     arrow_forward
                   </span>

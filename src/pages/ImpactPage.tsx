@@ -1,60 +1,41 @@
 import React from 'react';
 import { IMAGES } from '../data/schoolData';
+import { InnerHero } from '../components/InnerHero';
 import { TwoToneHeading } from '../components/TwoToneHeading';
 import { RevealImage } from '../components/RevealImage';
-import { StatsGrid } from '../components/StatsGrid';
 import { Button } from '../components/Button';
-
-const IMPACT_STATS = [
-  { value: 240, suffix: '+', label: 'Primary students enrolled from Balvatika to Class 5' },
-  { value: 2400, suffix: '+', label: 'Bilingual library books circulated each term' },
-  { value: 42000, suffix: '+', label: 'Hot balanced mid-day meals served yearly' },
-  { value: 480, label: 'Annual paediatric & vision check-ups completed' },
-  { value: 65, suffix: '+', label: 'Working student science fair models exhibited' },
-  { value: 14, label: 'Years serving families in Kuruda, Bahanaga' },
-];
 
 const IMPACT_BANNERS = [
   {
-    kicker: '01 · Learning & Foundational Inquiry',
+    kicker: '(01) · Learning',
     img: IMAGES.impactBannerLearning,
     alt: 'Students raising hands in classroom',
-    caption: 'Attentive bilingual Odia & English classrooms with an 18:1 student-teacher ratio.',
+    caption: 'A new word, a worked example and a question that opens another door.',
   },
   {
-    kicker: '02 · Health & Mid-Day Nutrition',
+    kicker: '(02) · Wellbeing',
     img: IMAGES.healthMiddayMeal,
     alt: 'Mid-day nutrition kitchen and meal',
-    caption: 'Wholesome vegetables grown in part by our student kitchen garden club.',
+    caption: 'Care begins with the everyday things that help children feel ready to learn.',
   },
   {
-    kicker: '03 · Coastal Odisha Safety',
+    kicker: '(03) · Safety',
     img: IMAGES.safetyEvacuationDrill,
     alt: 'Calm campus evacuation and weather preparedness drill',
-    caption: 'OSDMA-aligned monsoon readiness, female van attendants, and calm muster drills.',
+    caption: 'Clear routines help children and families know what to do next.',
   },
 ];
 
 export const ImpactPage: React.FC = () => {
   return (
     <main className="min-h-screen">
-      <section className="pt-section-md lg:pt-section-lg pb-gutter-xl border-b border-divider">
-        <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop">
-          <TwoToneHeading
-            sectionLabel="Our Impact"
-            line1="Real numbers,"
-            line2="lifelong foundations."
-            as="h1"
-            size="display-lg"
-          />
-        </div>
-      </section>
-
-      <section className="py-section-md lg:py-section-lg border-b border-divider bg-light-surface-container-low">
-        <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop">
-          <StatsGrid stats={IMPACT_STATS} />
-        </div>
-      </section>
+      <InnerHero
+        sectionLabel="Impact"
+        headlineLines={['A school day,', 'in small moments.']}
+        imageSrc={IMAGES.impactBannerLearning}
+        imageAlt="Students working through a classroom lesson."
+        subtitle="A new word, a worked example and a question that opens another door."
+      />
 
       <section className="py-section-md lg:py-section-lg flex flex-col gap-gutter-xl max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop">
         {IMPACT_BANNERS.map((item) => (
@@ -82,13 +63,13 @@ export const ImpactPage: React.FC = () => {
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop flex flex-wrap items-center justify-between gap-6">
           <div>
             <TwoToneHeading
-              sectionLabel="Stories of Change"
-              line1="See our impact"
-              line2="in the classroom."
+              sectionLabel="In class"
+              line1="Read a school"
+              line2="day in detail."
             />
           </div>
           <Button to="/insights" variant="primary">
-            View Stories
+            Read a story
           </Button>
         </div>
       </section>

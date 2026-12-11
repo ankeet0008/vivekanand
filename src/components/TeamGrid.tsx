@@ -4,6 +4,7 @@ import { useSmoothScroll } from './SmoothScroll';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 export interface TeamMember {
+  id: string;
   name: string;
   role: string;
   experience: string;
@@ -109,7 +110,7 @@ export const TeamGrid: React.FC<TeamGridProps> = ({ members }) => {
     <div ref={scopeRef}>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
         {members.map((member) => (
-          <article key={member.name} className="group flex flex-col">
+          <article key={member.id} className="group flex flex-col">
             <button
               type="button"
               onClick={() => setSelected(member)}

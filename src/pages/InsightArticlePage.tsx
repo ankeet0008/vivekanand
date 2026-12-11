@@ -21,7 +21,7 @@ export const InsightArticlePage: React.FC = () => {
               <span className="material-symbols-outlined text-base" aria-hidden="true">
                 arrow_back
               </span>
-              <span>Back to Insights</span>
+              <span>All stories ←</span>
             </Link>
             <h1 className="font-display text-display-lg text-light-on-surface text-balance">
               {article.title}
@@ -48,7 +48,7 @@ export const InsightArticlePage: React.FC = () => {
               <ScrollFillText
                 as="blockquote"
                 text={article.quote}
-                className="font-display text-headline-md"
+                className="quote"
               />
             </div>
             {article.body[2] && <p className="text-pretty">{article.body[2]}</p>}
@@ -59,8 +59,8 @@ export const InsightArticlePage: React.FC = () => {
       {/* Related Posts */}
       <section className="py-section-md lg:py-section-lg bg-light-surface-container-low">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop">
-          <h2 className="font-headline text-headline-lg text-light-on-surface mb-gutter-lg">
-            Related Stories
+          <h2 className="h2 text-light-on-surface mb-gutter-lg">
+            More from school
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
             {related.map((item) => (

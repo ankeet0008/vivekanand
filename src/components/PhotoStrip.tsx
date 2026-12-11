@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { gsap, useGSAP } from '../lib/gsap';
-import { PHOTO_STRIP_ITEMS, PhotoStripItem } from '../data/schoolData';
+import { IMAGE_SRCSETS, PHOTO_STRIP_ITEMS, PhotoStripItem } from '../data/schoolData';
 import { useSmoothScroll } from './SmoothScroll';
 import { useIsTouchDevice, usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
@@ -122,10 +122,13 @@ export const PhotoStrip: React.FC<PhotoStripProps> = ({ items = PHOTO_STRIP_ITEM
                 {!failedIndices[idx] ? (
                   <img
                     src={item.src}
+                    srcSet={IMAGE_SRCSETS[item.src]}
+                    sizes="(max-width: 768px) 72vw, 320px"
                     alt={item.alt}
-                    referrerPolicy="no-referrer"
                     onLoad={() => refreshScrollTrigger()}
                     onError={() => setFailedIndices((prev) => ({ ...prev, [idx]: true }))}
+                    loading="lazy"
+                    decoding="async"
                     className="strip-card-img w-full h-full object-cover will-change-transform"
                   />
                 ) : (

@@ -7,182 +7,136 @@ import { Button } from '../components/Button';
 
 const FAQS: AccordionItem[] = [
   {
-    question: 'What is the medium of instruction?',
+    question: 'Which classes can I ask about?',
     answer:
-      'Bilingual foundation in Odia and English, ensuring children read, write, and express themselves confidently in both languages.',
+      'Ask the school office which classes are currently accepting enquiries and what information is useful for your child’s year of study.',
   },
   {
-    question: 'Is school transport available from nearby villages?',
+    question: 'Is transport available?',
     answer:
-      'Yes, supervised school vans cover Kuruda, Bahanaga, and surrounding panchayats with trained female attendants on board every trip.',
+      'If your family needs transport, ask the office about current routes, availability and supervision before making plans.',
   },
   {
-    question: 'Are merit scholarships or fee concessions offered?',
+    question: 'Where can I find fee details?',
     answer:
-      'Yes. Through the Vivekananda Merit & Seva Support fund, deserving families can apply for partial or full tuition assistance at admission.',
+      'Request the current fee information directly from the school office so you receive the approved and up-to-date details.',
   },
   {
-    question: 'What are the campus timings for Balvatika and primary classes?',
+    question: 'When can we visit?',
     answer:
-      'Balvatika runs Monday to Saturday from 8:00 AM to 11:30 AM. Primary Classes 1 to 5 run from 7:30 AM to 1:30 PM including morning assembly and mid-day nutrition.',
+      'Visit the school office in Kuruda to ask about a suitable time and the next steps for your family.',
   },
 ];
 
 export const AdmissionsPage: React.FC = () => {
+  const [submitted, setSubmitted] = useState(false);
   const [formState, setFormState] = useState({
     parentName: '',
     childName: '',
-    classApplying: 'Balvatika',
+    classApplying: 'Early learning',
     phone: '',
     email: '',
     message: '',
   });
-  const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    try {
-      const existing = JSON.parse(localStorage.getItem('vsk_admission_enquiries') || '[]');
-      existing.push({ ...formState, submittedAt: new Date().toISOString() });
-      localStorage.setItem('vsk_admission_enquiries', JSON.stringify(existing));
-    } catch {
-      // ignore storage errors
-    }
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     setSubmitted(true);
   };
 
   return (
     <main className="min-h-screen">
       <InnerHero
-        sectionLabel="Admissions 2026–27"
-        headlineLines={['Begin your child’s', 'fearless journey.']}
+        sectionLabel="Admissions"
+        headlineLines={['Ask a question.', 'Come and see.']}
         imageSrc={IMAGES.featuredAdmissions}
-        imageAlt="Smiling Indian primary school student in navy and white uniform"
-        subtitle="Open for Balvatika (Pre-Primary) through Class 5 at Vivekananda ShikyaKendra, Kuruda, Bahanaga."
+        imageAlt="The school grounds in natural light."
+        subtitle="A visit is a good way to get a feel for the classrooms, meet the school team and ask what your child needs next."
       />
 
-      {/* How to Apply (4 Numbered Steps) */}
       <section className="py-section-md lg:py-section-lg border-b border-divider">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop">
           <div className="mb-gutter-xl">
-            <TwoToneHeading sectionLabel="Enrolment Process" line1="How to" line2="Apply" />
+            <TwoToneHeading
+              sectionLabel="A first visit"
+              line1="One clear step"
+              line2="at a time."
+              as="h2"
+              size="display-lg"
+            />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
             {[
-              {
-                num: '01',
-                title: 'Submit Enquiry',
-                desc: 'Fill out the online enquiry form below or visit the Kuruda school office.',
-              },
-              {
-                num: '02',
-                title: 'Campus Interaction',
-                desc: 'Visit with your child for an informal, welcoming classroom tour.',
-              },
-              {
-                num: '03',
-                title: 'Document Verification',
-                desc: 'Submit birth certificate, Aadhaar copy, and previous report card if applicable.',
-              },
-              {
-                num: '04',
-                title: 'Enrolment Confirmation',
-                desc: 'Complete fee registration and receive uniform & booklist details.',
-              },
-            ].map((step) => (
-              <div key={step.num} className="border border-divider p-gutter-lg rounded-sm bg-light-surface">
-                <span className="font-mono text-mono-sm text-navy">{step.num}</span>
-                <h3 className="font-title text-title-lg mt-2 text-light-on-surface">{step.title}</h3>
-                <p className="font-body text-body-md text-body-grey mt-1">{step.desc}</p>
-              </div>
+              ['Ask', 'Tell the office what you would like to know.'],
+              ['Visit', 'See the school and ask about the school day.'],
+              ['Talk', 'Share the class or learning questions on your mind.'],
+              ['Plan', 'The office can explain the current next steps.'],
+            ].map(([title, copy], index) => (
+              <article key={title} className="border-t border-divider pt-gutter-md">
+                <span className="font-mono text-mono-sm text-navy">0{index + 1}</span>
+                <h3 className="font-title text-title-lg text-light-on-surface mt-gutter-md">{title}</h3>
+                <p className="font-body text-body-md text-body-grey mt-gutter-sm">{copy}</p>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Eligibility, Documents, Dates, Fees */}
-      <section className="py-section-md lg:py-section-lg border-b border-divider bg-light-surface-container-low">
-        <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
-          <div className="bg-light-surface border border-divider p-gutter-lg lg:p-gutter-xl rounded-sm">
-            <h3 className="font-headline text-headline-md text-light-on-surface mb-gutter-md">
-              Eligibility &amp; Age by Class
-            </h3>
-            <ul className="divide-y divide-divider font-body text-body-md text-body-grey">
-              <li className="py-2 flex justify-between gap-4">
-                <span>Balvatika (Pre-Primary)</span>
-                <span className="font-mono text-navy shrink-0">3+ to 5 years</span>
-              </li>
-              <li className="py-2 flex justify-between gap-4">
-                <span>Class 1</span>
-                <span className="font-mono text-navy shrink-0">6+ years (NEP aligned)</span>
-              </li>
-              <li className="py-2 flex justify-between gap-4">
-                <span>Classes 2 – 5</span>
-                <span className="font-mono text-navy shrink-0">7 to 11 years</span>
-              </li>
-            </ul>
-          </div>
-          <div className="bg-light-surface border border-divider p-gutter-lg lg:p-gutter-xl rounded-sm">
-            <h3 className="font-headline text-headline-md text-light-on-surface mb-gutter-md">
-              Documents &amp; Fee Overview
-            </h3>
-            <ul className="list-disc pl-5 font-body text-body-md text-body-grey flex flex-col gap-2">
-              <li>Birth Certificate &amp; 3 Passport-size Photos</li>
-              <li>Transfer Certificate (for Classes 2–5)</li>
-              <li>Important Dates: Forms open 15 Feb 2026 · Term starts 02 April 2026</li>
-              <li>Monthly Tuition: ₹650 – ₹800 · Merit &amp; Seva scholarships available</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQs Accordion (Prompt 21) */}
-      <section className="py-section-md lg:py-section-lg border-b border-divider">
-        <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
-          <div className="lg:col-span-4">
+      <section className="py-section-md lg:py-section-lg bg-light-surface-container-low border-b border-divider">
+        <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div className="lg:col-span-6 flex flex-col gap-gutter-md">
             <TwoToneHeading
-              sectionLabel="Parent Guide"
-              line1="Frequently Asked"
-              line2="Questions"
+              sectionLabel="Before you visit"
+              line1="Bring your"
+              line2="questions."
+              as="h2"
+              size="display-lg"
             />
+            <p className="font-body text-body-lg text-body-grey">
+              Ask which classes have openings, what documents are needed, how fees are arranged and when the school
+              office can meet you. Current details are best confirmed in person.
+            </p>
           </div>
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-5 lg:col-start-8">
             <Accordion items={FAQS} />
           </div>
         </div>
       </section>
 
-      {/* Enquiry Form */}
       <section id="enquiry-form" className="py-section-md lg:py-section-lg">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
           <div className="lg:col-span-4">
             <TwoToneHeading
-              sectionLabel="Start Enrolment"
-              line1="Admission"
-              line2="Enquiry"
+              sectionLabel="Enquiry preview"
+              line1="What would"
+              line2="you like to ask?"
+              as="h2"
+              size="headline-lg"
             />
+            <p className="font-body text-body-md text-body-grey mt-gutter-md">
+              This sample form does not send or save personal details. Please visit the school office to make a real
+              admissions enquiry.
+            </p>
           </div>
           <form onSubmit={handleSubmit} className="lg:col-span-8 flex flex-col gap-gutter-md">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
               <label className="flex flex-col gap-1">
-                <span className="font-label text-label-md">Parent Name</span>
+                <span className="font-label text-label-md">Parent or guardian</span>
                 <input
                   type="text"
-                  required
                   value={formState.parentName}
-                  onChange={(e) => setFormState({ ...formState, parentName: e.target.value })}
-                  placeholder="Parent / Guardian name"
+                  onChange={(event) => setFormState({ ...formState, parentName: event.target.value })}
+                  placeholder="Your name"
                   className="border border-divider rounded-sm px-4 py-3 font-body text-body-md focus:border-navy focus:outline-none"
                 />
               </label>
               <label className="flex flex-col gap-1">
-                <span className="font-label text-label-md">Child Name</span>
+                <span className="font-label text-label-md">Child’s name</span>
                 <input
                   type="text"
-                  required
                   value={formState.childName}
-                  onChange={(e) => setFormState({ ...formState, childName: e.target.value })}
-                  placeholder="Child's full name"
+                  onChange={(event) => setFormState({ ...formState, childName: event.target.value })}
+                  placeholder="Child’s name"
                   className="border border-divider rounded-sm px-4 py-3 font-body text-body-md focus:border-navy focus:outline-none"
                 />
               </label>
@@ -190,28 +144,24 @@ export const AdmissionsPage: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
               <label className="flex flex-col gap-1">
-                <span className="font-label text-label-md">Class Applying For</span>
+                <span className="font-label text-label-md">Class of interest</span>
                 <select
                   value={formState.classApplying}
-                  onChange={(e) => setFormState({ ...formState, classApplying: e.target.value })}
+                  onChange={(event) => setFormState({ ...formState, classApplying: event.target.value })}
                   className="border border-divider rounded-sm px-4 py-3 font-body text-body-md focus:border-navy focus:outline-none bg-light-surface"
                 >
-                  <option>Balvatika</option>
-                  <option>Class 1</option>
-                  <option>Class 2</option>
-                  <option>Class 3</option>
-                  <option>Class 4</option>
-                  <option>Class 5</option>
+                  <option>Early learning</option>
+                  <option>Primary</option>
+                  <option>Not sure yet</option>
                 </select>
               </label>
               <label className="flex flex-col gap-1">
-                <span className="font-label text-label-md">Phone (+91)</span>
+                <span className="font-label text-label-md">Phone</span>
                 <input
                   type="tel"
-                  required
                   value={formState.phone}
-                  onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
-                  placeholder="+91 98765 43210"
+                  onChange={(event) => setFormState({ ...formState, phone: event.target.value })}
+                  placeholder="Phone number"
                   className="border border-divider rounded-sm px-4 py-3 font-body text-body-md focus:border-navy focus:outline-none"
                 />
               </label>
@@ -220,32 +170,31 @@ export const AdmissionsPage: React.FC = () => {
                 <input
                   type="email"
                   value={formState.email}
-                  onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                  placeholder="parent@example.com"
+                  onChange={(event) => setFormState({ ...formState, email: event.target.value })}
+                  placeholder="Email address"
                   className="border border-divider rounded-sm px-4 py-3 font-body text-body-md focus:border-navy focus:outline-none"
                 />
               </label>
             </div>
 
             <label className="flex flex-col gap-1">
-              <span className="font-label text-label-md">Message</span>
+              <span className="font-label text-label-md">Question</span>
               <textarea
                 rows={4}
                 value={formState.message}
-                onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                placeholder="Any questions about timings, transport, or scholarships..."
+                onChange={(event) => setFormState({ ...formState, message: event.target.value })}
+                placeholder="What would you like to ask?"
                 className="border border-divider rounded-sm px-4 py-3 font-body text-body-md focus:border-navy focus:outline-none"
               />
             </label>
 
             <div className="flex flex-wrap items-center gap-gutter-md">
               <Button type="submit" variant="primary">
-                Submit Enquiry
+                Preview enquiry
               </Button>
               {submitted && (
-                <span className="font-body text-body-md text-navy font-medium">
-                  Enquiry received for {formState.childName || 'your child'} ({formState.classApplying}) — our
-                  admissions desk will call you shortly.
+                <span role="status" className="font-body text-body-md text-navy font-medium">
+                  Preview complete. Nothing was sent or saved.
                 </span>
               )}
             </div>
