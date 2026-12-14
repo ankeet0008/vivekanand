@@ -13,6 +13,10 @@ const SCHOOL_ROLES = [
         title: 'Owner or trustee',
         description:
           'Stewardship keeps the school’s purpose, resources and long-term responsibilities in view.',
+        members: [
+          { name: 'Mr. Rajesh Kumar Panda', role: 'Trustee' },
+          { name: 'Mrs. Sunita Mohanty', role: 'Trustee' },
+        ],
       },
       {
         title: 'President',
@@ -33,11 +37,13 @@ const SCHOOL_ROLES = [
         title: 'Principal or head of school',
         description:
           'The head of school coordinates the daily learning environment and supports students, families and staff.',
+        members: [{ name: 'Dr. Arvind Kumar Mishra', role: 'Principal' }],
       },
       {
         title: 'Vice principal or coordinator',
         description:
           'Coordination helps lessons, communication and day-to-day routines work together.',
+        members: [{ name: 'Mrs. Priya Nair', role: 'Vice Principal' }],
       },
       {
         title: 'Academic leadership',
@@ -164,6 +170,29 @@ export const LeadershipPage: React.FC = () => (
                   <p className="font-body text-body-md text-body-grey mt-2 max-w-2xl">
                     {role.description}
                   </p>
+                  {'members' in role && role.members && (
+                    <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl">
+                      {role.members.map((member) => (
+                        <div
+                          key={member.name}
+                          className="flex items-center gap-4 p-3 rounded-sm border border-divider bg-light-surface-container-low"
+                        >
+                          <div
+                            className="w-14 h-14 shrink-0 rounded-sm bg-white border border-dashed border-divider"
+                            aria-hidden="true"
+                          />
+                          <div>
+                            <p className="font-title text-title-sm text-light-on-surface">
+                              {member.name}
+                            </p>
+                            <p className="font-label text-label-sm text-body-grey mt-0.5">
+                              {member.role}
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </article>
             ))}
