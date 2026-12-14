@@ -46,7 +46,7 @@ export const HeritageValuesPage: React.FC = () => {
             <div className="lg:col-span-7">
               <RevealImage
                 src={IMAGES.heritageMorningAssembly}
-                alt="Students gathered in the school courtyard."
+                alt="Students gathered for a school assembly."
                 speed={0.96}
                 className="w-full h-[320px] lg:h-[400px] rounded-sm"
               />

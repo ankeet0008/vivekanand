@@ -14,7 +14,7 @@ const COMMITMENTS: CommitmentItem[] = [
     title: 'Learning',
     description: 'Read a line, work through a sum and make room for the next question.',
     img: IMAGES.commitmentLearning,
-    alt: 'Students working through a classroom lesson.',
+    alt: 'Students sitting together during a school gathering.',
     to: '/learning',
   },
   {
@@ -93,7 +93,7 @@ export const HomePage: React.FC = () => (
             headlineLines: ['First we listen.', 'Then we try.'],
             description: 'A teacher explains. Children compare ideas, work through an example and find their own way into the lesson.',
             imageSrc: IMAGES.learningHeroClassroom,
-            imageAlt: 'Students working through a classroom lesson.',
+            imageAlt: 'Students sitting together during a school gathering.',
           },
           {
             label: 'At assembly',

@@ -44,7 +44,7 @@ const PROGRAMMES: ProgrammeItem[] = [
       'Put a new idea into your own words',
     ],
     thumbSrc: IMAGES.commitmentLearning,
-    thumbAlt: 'Primary students reading bilingual storybooks',
+    thumbAlt: 'Students sitting together during a school gathering.',
   },
   {
     titleLine1: 'Growing',
@@ -58,7 +58,7 @@ const PROGRAMMES: ProgrammeItem[] = [
       'Explain what changed and why',
     ],
     thumbSrc: IMAGES.featuredScienceFair,
-    thumbAlt: 'Students presenting a science project',
+    thumbAlt: 'Students visiting an aerospace exhibit on a school trip.',
   },
 ];
 
@@ -70,7 +70,7 @@ export const LearningClassesPage: React.FC = () => {
         sectionLabel="Learning"
         headlineLines={['Read a line. Work a sum.', 'Then ask why.']}
         imageSrc={IMAGES.learningHeroClassroom}
-        imageAlt="Students taking part in a classroom lesson."
+        imageAlt="Students sitting together during a school gathering."
       />
 
       {/* Intro follows the image */}
@@ -112,7 +112,7 @@ export const LearningClassesPage: React.FC = () => {
             description:
               'Read a line, work through an example, then explain the thinking behind it.',
             imageSrc: IMAGES.impactBannerLearning,
-            imageAlt: 'Students raising hands enthusiastically in class',
+            imageAlt: 'Students gathered for a school assembly.',
           },
           {
             label: '02 · The teacher',
@@ -153,7 +153,7 @@ export const LearningClassesPage: React.FC = () => {
       <section className="relative w-full h-[420px] lg:h-[500px] bg-navy overflow-hidden flex items-center">
         <RevealImage
           src={IMAGES.learningQuoteBanner}
-          alt="Open storybooks on a sunlit wooden desk"
+          alt="Children taking part in a school community event."
           speed={1.06}
           className="absolute inset-0 w-full h-full opacity-45"
         />

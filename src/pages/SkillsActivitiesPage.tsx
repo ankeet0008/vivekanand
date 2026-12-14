@@ -28,7 +28,7 @@ const ACTIVITIES = [
     title: 'Look closely',
     desc: 'A leaf, a shadow or a question from the classroom can be the start of an investigation.',
     img: IMAGES.skillsGardening,
-    alt: 'A leafy courtyard at the school.',
+    alt: 'Students gathered outside their school building.',
   },
 ];
 
@@ -39,7 +39,7 @@ export const SkillsActivitiesPage: React.FC = () => {
         sectionLabel="Activities"
         headlineLines={['Put an idea', 'to work.']}
         imageSrc={IMAGES.skillsGardening}
-        imageAlt="A leafy courtyard at the school."
+        imageAlt="Students gathered outside their school building."
       />
 
       <section className="pt-section-md lg:pt-section-lg pb-gutter-md">

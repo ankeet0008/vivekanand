@@ -53,16 +53,16 @@ const PAGES: Record<PageKey, EditorialPageData> = {
     sections: [
       {
         image: 'learningHeroClassroom',
-        alt: 'A teacher and students during a classroom lesson.',
+        alt: 'Students sitting together during a school gathering.',
         title: 'Start with one good question.',
         text: 'A line of chalk, an open book, and room to try. Teachers guide the class through examples, practice and discussion.',
-        caption: 'A classroom lesson.',
+        caption: 'A school gathering.',
       },
       {
         image: 'learningStripComputers',
-        alt: 'Students browsing the school library.',
-        title: 'A book can take you elsewhere.',
-        text: 'Stories give children a place to follow an idea, meet a new character and return with something to ask.',
+        alt: 'Students visiting an aerospace exhibit on a school trip.',
+        title: 'A visit can spark a question.',
+        text: 'Seeing something new gives children a place to follow an idea, notice details and return with something to ask.',
       },
     ],
     action: '/contact',
@@ -76,13 +76,13 @@ const PAGES: Record<PageKey, EditorialPageData> = {
     sections: [
       {
         image: 'healthMiddayMeal',
-        alt: 'Students gathered in the school grounds.',
+        alt: 'Children taking part in a school community event.',
         title: 'Care is often quiet.',
         text: 'A kind welcome, a drink of water, a moment to settle. Small gestures can make a school feel easier to enter.',
       },
       {
         image: 'commitmentHealth',
-        alt: 'Students standing together at a school entrance.',
+        alt: 'Children taking part in a school community event.',
         title: 'Move, then return to class.',
         text: 'A change of pace helps a long day feel lighter. Play brings movement, laughter and a reason to work together.',
       },
@@ -98,15 +98,15 @@ const PAGES: Record<PageKey, EditorialPageData> = {
     sections: [
       {
         image: 'skillsGardening',
-        alt: 'The school courtyard and surrounding buildings.',
+        alt: 'Students gathered outside their school building.',
         title: 'Notice what is around you.',
         text: 'A courtyard can become a place to watch the weather, notice a plant or take a breath between lessons.',
       },
       {
         image: 'featuredScienceFair',
-        alt: 'Students gathered for an outdoor school activity.',
-        title: 'Make something together.',
-        text: 'A shared activity asks children to listen, take turns and find a way forward as a group.',
+        alt: 'Students visiting an aerospace exhibit on a school trip.',
+        title: 'See an idea up close.',
+        text: 'A visit gives children a chance to notice details, ask questions and share what they discover.',
       },
     ],
     action: '/insights',
@@ -170,7 +170,7 @@ const PAGES: Record<PageKey, EditorialPageData> = {
       },
       {
         image: 'learningHeroClassroom',
-        alt: 'Students attending a classroom lesson.',
+        alt: 'Students sitting together during a school gathering.',
         title: 'The work happens each day.',
         text: 'Lessons, conversations and small acts of care make up a school day. Each part matters, even when it looks ordinary.',
       },
@@ -224,13 +224,13 @@ const PAGES: Record<PageKey, EditorialPageData> = {
   },
   resources: {
     hero: 'learningStripComputers',
-    heroAlt: 'Students browsing books in the school library.',
+    heroAlt: 'Students visiting an aerospace exhibit on a school trip.',
     title: 'Useful things,\nin one place.',
     intro: 'Looking for a form, a date or class information? Contact the office for the latest details rather than relying on an old notice.',
     sections: [
       {
         image: 'learningHeroClassroom',
-        alt: 'Students sitting at classroom desks.',
+        alt: 'Students sitting together during a school gathering.',
         title: 'Keep the basics close.',
         text: 'Ask the school office about classes, application forms and the documents to bring. The staff can help you find the right information.',
       },
@@ -252,7 +252,7 @@ const PAGES: Record<PageKey, EditorialPageData> = {
     sections: [
       {
         image: 'featuredScienceFair',
-        alt: 'Students working during a classroom lesson.',
+        alt: 'Students visiting an aerospace exhibit on a school trip.',
         title: 'Follow the question.',
         text: 'A science lesson can begin with something ordinary: a shadow changing shape, rain on the ground or a seed opening.',
       },
@@ -268,7 +268,7 @@ const PAGES: Record<PageKey, EditorialPageData> = {
   },
   impact: {
     hero: 'impactBannerLearning',
-    heroAlt: 'A teacher supporting students during a lesson.',
+    heroAlt: 'Students gathered for a school assembly.',
     title: 'Show the work.\nSay what changed.',
     intro: 'A school’s impact is more than a number. It is also the confidence to ask for help, the patience to keep practising and the pleasure of understanding something new.',
     sections: [
@@ -280,7 +280,7 @@ const PAGES: Record<PageKey, EditorialPageData> = {
       },
       {
         image: 'learningHeroClassroom',
-        alt: 'Students working at classroom desks.',
+        alt: 'Students sitting together during a school gathering.',
         title: 'Count carefully. Listen closely.',
         text: 'Good reporting uses clear measures and honest context. It also listens to students, families and teachers.',
       },
@@ -302,7 +302,7 @@ const PAGES: Record<PageKey, EditorialPageData> = {
       },
       {
         image: 'learningHeroClassroom',
-        alt: 'Students sitting at classroom desks.',
+        alt: 'Students sitting together during a school gathering.',
         title: 'Bring your questions.',
         text: 'Ask about class options, the application process and the documents your family may need. The office can share current details.',
       },
@@ -417,7 +417,7 @@ export const HomePage: React.FC = () => (
           headlineLines: ['First we listen.', 'Then we try.'],
           description: 'A teacher explains. Children compare ideas, work through an example and find their own way into the lesson.',
           imageSrc: IMAGES.learningHeroClassroom,
-          imageAlt: 'Students working through a classroom lesson.',
+          imageAlt: 'Students sitting together during a school gathering.',
         },
         {
           label: 'At assembly',
@@ -445,7 +445,7 @@ export const HomePage: React.FC = () => (
         <figure>
           <ResponsiveImage
             src={IMAGES.learningHeroClassroom}
-            alt="Students working through a classroom lesson."
+            alt="Students sitting together during a school gathering."
             sizes="(max-width: 768px) 100vw, 83vw"
             loading="lazy"
             className="photo-frame--landscape"

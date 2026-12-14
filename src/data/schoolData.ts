@@ -4,41 +4,38 @@ import play640 from '../pics/play-640.webp';
 import play1280 from '../pics/play-1280.webp';
 import awardCelebration from '../pics/Indian Student Award Celebration.png';
 import fbPhoto1 from '../pics/FB_IMG_1797263430107.jpg';
-import fbPhoto2 from '../pics/FB_IMG_1797263433938.jpg';
 import fbPhoto3 from '../pics/FB_IMG_1797263436266.jpg';
 import fbPhoto4 from '../pics/FB_IMG_1797263438774.jpg';
-import fbPhoto5 from '../pics/facebook_1797263470034_7538269361418043262.jpg';
-import geminiImg1 from '../pics/Gemini_Generated_Image_d13422d13422d134.png';
-import geminiImg2 from '../pics/Gemini_Generated_Image_dwtqksdwtqksdwtq.png';
-import geminiImg3 from '../pics/Gemini_Generated_Image_nc66g5nc66g5nc66.png';
-import geminiImg4 from '../pics/Gemini_Generated_Image_u6gaxfu6gaxfu6ga.png';
+import schoolAssembly from '../pics/Screenshot_20261214-212331_Facebook.png';
+import schoolCommunityEvent from '../pics/Screenshot_20261214-212340_Facebook.png';
+import scienceVisit from '../pics/Screenshot_20261214-212358_Facebook.png';
 
 export const IMAGES = {
   contemplativeMonkCourtyard: monk1280,
-  megaMenuCampus: fbPhoto1,
-  heroSchoolChildren: fbPhoto2,
+  megaMenuCampus: fbPhoto3,
+  heroSchoolChildren: schoolAssembly,
   founderPortrait: monk1280,
   principalPortrait: fbPhoto3,
   featuredAdmissions: fbPhoto4,
   featuredAnnualDay: awardCelebration,
-  featuredScienceFair: geminiImg1,
-  commitmentLearning: fbPhoto5,
-  commitmentHealth: fbPhoto2,
+  featuredScienceFair: scienceVisit,
+  commitmentLearning: fbPhoto1,
+  commitmentHealth: schoolCommunityEvent,
   commitmentSkills: play1280,
-  impactBannerLearning: geminiImg2,
+  impactBannerLearning: schoolAssembly,
   impactBannerTeachers: fbPhoto3,
-  learningHeroClassroom: geminiImg1,
-  learningStripComputers: geminiImg3,
+  learningHeroClassroom: fbPhoto1,
+  learningStripComputers: scienceVisit,
   learningStripPlay: play1280,
-  learningQuoteBanner: geminiImg4,
-  healthMiddayMeal: fbPhoto2,
-  skillsGardening: geminiImg2,
-  safetyEvacuationDrill: fbPhoto1,
+  learningQuoteBanner: schoolCommunityEvent,
+  healthMiddayMeal: schoolCommunityEvent,
+  skillsGardening: fbPhoto3,
+  safetyEvacuationDrill: schoolAssembly,
   heritageVivekanandaPortrait: monk1280,
-  heritageMorningAssembly: fbPhoto1,
+  heritageMorningAssembly: schoolAssembly,
   teacherPortrait1: fbPhoto4,
   teacherPortrait2: fbPhoto3,
-  parentPortrait: fbPhoto5,
+  parentPortrait: fbPhoto4,
 } as const;
 
 export const IMAGE_SRCSETS: Record<string, string> = {
@@ -63,17 +60,17 @@ export interface PhotoStripItem {
 
 export const PHOTO_STRIP_ITEMS: PhotoStripItem[] = [
   {
-    label: '01 · In class',
+    label: '01 · Morning gathering',
     src: IMAGES.commitmentLearning,
-    alt: 'Students sit at classroom desks during a lesson.',
+    alt: 'Students sitting together during a school gathering.',
     widthClass: 'w-[280px] sm:w-[320px]',
     offsetClass: 'mt-0',
     speed: 1,
   },
   {
-    label: '02 · The library',
+    label: '02 · Science visit',
     src: IMAGES.learningStripComputers,
-    alt: 'Students browse the shelves in the school library.',
+    alt: 'Students visiting an aerospace exhibit on a school trip.',
     widthClass: 'w-[240px] sm:w-[270px]',
     offsetClass: 'mt-12',
     speed: 1.08,
@@ -103,9 +100,9 @@ export const PHOTO_STRIP_ITEMS: PhotoStripItem[] = [
     speed: 0.98,
   },
   {
-    label: '06 · The campus',
+    label: '06 · At play',
     src: IMAGES.commitmentSkills,
-    alt: 'A view of the school courtyard.',
+    alt: 'Students playing together outdoors.',
     widthClass: 'w-[240px] sm:w-[280px]',
     offsetClass: 'mt-14',
     speed: 1.06,
@@ -134,7 +131,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     title: 'Follow the question.',
     excerpt: 'A science lesson can begin with something ordinary: a shadow changing shape, rain on the ground or a seed opening.',
     img: IMAGES.featuredScienceFair,
-    imgAlt: 'Students working during a classroom lesson.',
+    imgAlt: 'Students visiting an aerospace exhibit on a school trip.',
     quote: 'Look closely. Ask once more.',
     body: [
       'A question is often the beginning of a science lesson. What makes a shadow move? Where does a puddle go after the sun comes out?',
@@ -166,7 +163,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     title: 'When the rain arrives.',
     excerpt: 'In Balasore, monsoon weather changes the walk to school and the sound of a classroom.',
     img: IMAGES.skillsGardening,
-    imgAlt: 'The school courtyard and surrounding buildings.',
+    imgAlt: 'Students gathered outside their school building.',
     quote: 'Rain changes the rhythm.',
     body: [
       'A Balasore monsoon can make an ordinary morning feel different. The path is wet, the air is cooler and rain taps against the roof.',

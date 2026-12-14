@@ -86,7 +86,7 @@ export const ResourcesPage: React.FC = () => {
         sectionLabel="Resources"
         headlineLines={['Small ideas', 'to try together.']}
         imageSrc={IMAGES.learningStripComputers}
-        imageAlt="Books and learning materials in the school library."
+        imageAlt="Students visiting an aerospace exhibit on a school trip."
         subtitle="Short activities for reading, number work, writing and asking questions together at home."
       />
 

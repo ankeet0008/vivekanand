@@ -16,7 +16,7 @@ export const ContactPage: React.FC = () => (
       sectionLabel="Contact"
       headlineLines={['Questions', 'start here.']}
       imageSrc={IMAGES.learningHeroClassroom}
-      imageAlt="Students working through a classroom lesson."
+      imageAlt="Students sitting together during a school gathering."
       subtitle="Ask about a visit, classes or admission. The form below is a preview and does not send messages."
     />
 
@@ -47,7 +47,7 @@ export const ContactPage: React.FC = () => (
           <figure className="contact-layout__image">
             <ResponsiveImage
               src={IMAGES.learningHeroClassroom}
-              alt="Students working through a classroom lesson."
+              alt="Students sitting together during a school gathering."
               sizes="(max-width: 1024px) 100vw, 25vw"
               loading="lazy"
             />

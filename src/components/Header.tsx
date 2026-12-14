@@ -24,7 +24,7 @@ const MENUS: Record<MenuKey, { title: string; image: string; alt: string; links:
   about: {
     title: 'About the school',
     image: IMAGES.impactBannerLearning,
-    alt: 'A teacher supporting students in class',
+    alt: 'Students gathered for a school assembly.',
     links: [
       { label: 'Our story', to: '/about' },
       { label: 'Faculty & leadership', to: '/people' },

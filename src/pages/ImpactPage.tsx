@@ -9,19 +9,19 @@ const IMPACT_BANNERS = [
   {
     kicker: '(01) · Learning',
     img: IMAGES.impactBannerLearning,
-    alt: 'Students raising hands in classroom',
+    alt: 'Students gathered for a school assembly.',
     caption: 'A new word, a worked example and a question that opens another door.',
   },
   {
     kicker: '(02) · Wellbeing',
     img: IMAGES.healthMiddayMeal,
-    alt: 'Mid-day nutrition kitchen and meal',
+    alt: 'Children taking part in a school community event.',
     caption: 'Care begins with the everyday things that help children feel ready to learn.',
   },
   {
     kicker: '(03) · Safety',
     img: IMAGES.safetyEvacuationDrill,
-    alt: 'Calm campus evacuation and weather preparedness drill',
+    alt: 'Students gathered for a school assembly.',
     caption: 'Clear routines help children and families know what to do next.',
   },
 ];
@@ -33,7 +33,7 @@ export const ImpactPage: React.FC = () => {
         sectionLabel="Impact"
         headlineLines={['A school day,', 'in small moments.']}
         imageSrc={IMAGES.impactBannerLearning}
-        imageAlt="Students working through a classroom lesson."
+        imageAlt="Students gathered for a school assembly."
         subtitle="A new word, a worked example and a question that opens another door."
       />
 

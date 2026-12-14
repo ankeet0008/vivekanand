@@ -25,7 +25,7 @@ const WELLBEING_PILLARS: ProgrammeItem[] = [
       'Check how children can access drinking water',
     ],
     thumbSrc: IMAGES.healthMiddayMeal,
-    thumbAlt: 'Freshly cooked nutritious mid-day meal',
+    thumbAlt: 'Children taking part in a school community event.',
   },
   {
     titleLine1: 'Care and',
@@ -51,7 +51,7 @@ const WELLBEING_PILLARS: ProgrammeItem[] = [
       'Pause when a task feels difficult',
     ],
     thumbSrc: IMAGES.commitmentHealth,
-    thumbAlt: 'Children practicing morning yoga outdoors',
+    thumbAlt: 'Children taking part in a school community event.',
   },
 ];
 
@@ -98,16 +98,16 @@ export const HealthWellbeingPage: React.FC = () => {
             <div className="flex flex-col gap-2">
               <RevealImage
                 src={IMAGES.healthMiddayMeal}
-                alt="Nutritious mid-day meal"
+                alt="Children taking part in a school community event."
                 speed={0.96}
                 className="w-full h-[300px] rounded-sm"
               />
-              <span className="font-label text-label-sm uppercase text-navy">01 · A shared table</span>
+              <span className="font-label text-label-sm uppercase text-navy">01 · A school gathering</span>
             </div>
             <div className="flex flex-col gap-2 md:mt-8">
               <RevealImage
                 src={IMAGES.commitmentHealth}
-                alt="Morning yoga session"
+                alt="Children taking part in a school community event."
                 speed={1.06}
                 className="w-full h-[300px] rounded-sm"
               />
