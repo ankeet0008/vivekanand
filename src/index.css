@@ -53,3 +53,46 @@ img {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* LeadershipStory three-level typography hierarchy */
+.lead-name {
+  font-size: clamp(2.5rem, 10vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.0;
+  letter-spacing: -0.04em;
+  color: #0E1116;
+}
+
+@media (min-width: 769px) {
+  .lead-name {
+    font-size: clamp(3rem, 6.5vw, 7rem);
+  }
+}
+
+.lead-name-second {
+  color: #B5BAC2;
+}
+
+.lead-role {
+  font-size: clamp(1.25rem, 1.7vw, 1.625rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: #0E1116;
+}
+
+.lead-copy {
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #3F444C;
+  max-width: 38ch;
+}
+
+.lead-meta {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #7B818A;
+}
