@@ -1,65 +1,49 @@
 import monk640 from '../pics/monk-640.webp';
 import monk1280 from '../pics/monk-1280.webp';
-import classroom640 from '../pics/classroom-640.webp';
-import classroom736 from '../pics/classroom-736.webp';
-import library640 from '../pics/library-640.webp';
-import library736 from '../pics/library-736.webp';
-import assembly640 from '../pics/assembly-640.webp';
-import assembly720 from '../pics/assembly-720.webp';
-import playground640 from '../pics/playground-640.webp';
-import playground736 from '../pics/playground-736.webp';
-import campus640 from '../pics/campus-640.webp';
-import campus736 from '../pics/campus-736.webp';
-import courtyard640 from '../pics/courtyard-640.webp';
-import courtyard736 from '../pics/courtyard-736.webp';
-import schoolGroup640 from '../pics/school-group-640.webp';
-import schoolGroup736 from '../pics/school-group-736.webp';
-
-const classroomPhoto = classroom736;
-const libraryPhoto = library736;
-const assemblyPhoto = assembly720;
-const playgroundPhoto = playground736;
-const campusPhoto = campus736;
-const courtyardPhoto = courtyard736;
-const schoolGroupPhoto = schoolGroup736;
+import play640 from '../pics/play-640.webp';
+import play1280 from '../pics/play-1280.webp';
+import awardCelebration from '../pics/Indian Student Award Celebration.png';
+import fbPhoto1 from '../pics/FB_IMG_1797263430107.jpg';
+import fbPhoto2 from '../pics/FB_IMG_1797263433938.jpg';
+import fbPhoto3 from '../pics/FB_IMG_1797263436266.jpg';
+import fbPhoto4 from '../pics/FB_IMG_1797263438774.jpg';
+import fbPhoto5 from '../pics/facebook_1797263470034_7538269361418043262.jpg';
+import geminiImg1 from '../pics/Gemini_Generated_Image_d13422d13422d134.png';
+import geminiImg2 from '../pics/Gemini_Generated_Image_dwtqksdwtqksdwtq.png';
+import geminiImg3 from '../pics/Gemini_Generated_Image_nc66g5nc66g5nc66.png';
+import geminiImg4 from '../pics/Gemini_Generated_Image_u6gaxfu6gaxfu6ga.png';
 
 export const IMAGES = {
   contemplativeMonkCourtyard: monk1280,
-  megaMenuCampus: assemblyPhoto,
-  heroSchoolChildren: assemblyPhoto,
+  megaMenuCampus: fbPhoto1,
+  heroSchoolChildren: fbPhoto2,
   founderPortrait: monk1280,
-  principalPortrait: classroomPhoto,
-  featuredAdmissions: campusPhoto,
-  featuredAnnualDay: playgroundPhoto,
-  featuredScienceFair: classroomPhoto,
-  commitmentLearning: classroomPhoto,
-  commitmentHealth: schoolGroupPhoto,
-  commitmentSkills: playgroundPhoto,
-  impactBannerLearning: classroomPhoto,
-  impactBannerTeachers: classroomPhoto,
-  learningHeroClassroom: classroomPhoto,
-  learningStripComputers: libraryPhoto,
-  learningStripPlay: playgroundPhoto,
-  learningQuoteBanner: assemblyPhoto,
-  healthMiddayMeal: schoolGroupPhoto,
-  skillsGardening: courtyardPhoto,
-  safetyEvacuationDrill: assemblyPhoto,
+  principalPortrait: fbPhoto3,
+  featuredAdmissions: fbPhoto4,
+  featuredAnnualDay: awardCelebration,
+  featuredScienceFair: geminiImg1,
+  commitmentLearning: fbPhoto5,
+  commitmentHealth: fbPhoto2,
+  commitmentSkills: play1280,
+  impactBannerLearning: geminiImg2,
+  impactBannerTeachers: fbPhoto3,
+  learningHeroClassroom: geminiImg1,
+  learningStripComputers: geminiImg3,
+  learningStripPlay: play1280,
+  learningQuoteBanner: geminiImg4,
+  healthMiddayMeal: fbPhoto2,
+  skillsGardening: geminiImg2,
+  safetyEvacuationDrill: fbPhoto1,
   heritageVivekanandaPortrait: monk1280,
-  heritageMorningAssembly: assemblyPhoto,
-  teacherPortrait1: classroomPhoto,
-  teacherPortrait2: libraryPhoto,
-  parentPortrait: schoolGroupPhoto,
+  heritageMorningAssembly: fbPhoto1,
+  teacherPortrait1: fbPhoto4,
+  teacherPortrait2: fbPhoto3,
+  parentPortrait: fbPhoto5,
 } as const;
 
 export const IMAGE_SRCSETS: Record<string, string> = {
   [monk1280]: `${monk640} 640w, ${monk1280} 1280w`,
-  [classroom736]: `${classroom640} 640w, ${classroom736} 736w`,
-  [library736]: `${library640} 640w, ${library736} 736w`,
-  [assembly720]: `${assembly640} 640w, ${assembly720} 720w`,
-  [playground736]: `${playground640} 640w, ${playground736} 736w`,
-  [campus736]: `${campus640} 640w, ${campus736} 736w`,
-  [courtyard736]: `${courtyard640} 640w, ${courtyard736} 736w`,
-  [schoolGroup736]: `${schoolGroup640} 640w, ${schoolGroup736} 736w`,
+  [play1280]: `${play640} 640w, ${play1280} 1280w`,
 };
 
 export const SCHOOL_INFO = {
