@@ -19,13 +19,10 @@ export const LeadershipPage: React.FC = () => (
   <>
     <InnerHero
       sectionLabel="Leadership"
-      line1="The people"
-      line2="behind the school."
-      description="Stewardship, academic direction, and everyday care across our classrooms and campus."
-      image={IMAGES.principalPortrait}
+      headlineLines={['The people', 'behind the school.']}
+      subtitle="Stewardship, academic direction, and everyday care across our classrooms and campus."
+      imageSrc={IMAGES.principalPortrait}
       imageAlt="Educators guiding students at Vivekananda ShikyaKendra"
-      ctaLabel="Explore our story"
-      ctaTo="/our-story"
     />
 
     <LeadershipStory />
